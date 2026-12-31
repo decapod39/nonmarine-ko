@@ -51,8 +51,10 @@ h1,h2{font-family:var(--serif);font-weight:600}h1{font-style:italic;font-size:cl
 .profile-sq{aspect-ratio:1;width:100%;border-radius:8px;overflow:hidden;border:1px solid color-mix(in oklab,var(--gold) 40%,transparent);background:#0a0908}
 .profile-sq img{width:100%;height:100%;object-fit:cover}
 .empty{text-align:center;padding:1.8rem 1rem;color:var(--muted);border:1px dashed color-mix(in oklab,var(--gold) 25%,transparent);border-radius:10px}
-.crumb{display:flex;flex-wrap:wrap;gap:.25rem;font-size:.8rem;color:var(--muted);margin-bottom:.7rem}
-.crumb button{background:none;border:0;color:var(--muted);min-height:32px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .35rem;font-size:.8rem;color:var(--muted);margin:0 0 .8rem;padding:.55rem .7rem;border:1px solid color-mix(in oklab,var(--gold) 18%,transparent);border-radius:9px;background:color-mix(in oklab,var(--bg-card) 72%,transparent);line-height:1.45}
+.crumb button{background:none;border:0;color:var(--muted);min-height:30px;padding:.15rem .2rem;white-space:normal;text-align:left;overflow-wrap:anywhere}
+.crumb button:hover,.crumb button:focus-visible{color:var(--gold)}
+.crumb .crumb-arrow{color:var(--gold);opacity:.8;user-select:none;font-size:.9rem}
 .lin-name{display:flex;flex-direction:column;align-items:flex-start;min-width:0;line-height:1.2}
 .lin-name em{font-family:var(--serif);font-style:italic}
 .lin-name .ko{color:var(--muted);font-size:.75rem}
@@ -283,6 +285,7 @@ h1,h2{font-family:var(--serif);font-weight:600}h1{font-style:italic;font-size:cl
 .sec-tools .btn{min-height:32px;padding:0 .55rem;font-size:.75rem}
 .sec-body{padding:.7rem .85rem 1rem}
 .sec-body.collapsed{display:none}
+.doc-include-render{display:contents}.doc-include-slot{display:block;padding:.25rem 0;color:var(--muted)}.doc-include-error{color:var(--danger,#d66);font-size:.9em}
 .notif-swipe{position:relative;overflow:hidden;border-radius:8px}
 .notif-swipe-inner{position:relative;z-index:1;transition:transform .15s ease;background:var(--bg-elev);border-radius:8px}
 .notif-swipe-actions{position:absolute;inset:0 auto 0 0;width:4.5rem;display:grid;place-items:center;background:var(--danger);color:#fff;font-size:.8rem;z-index:0;cursor:pointer}
@@ -671,6 +674,29 @@ body.boot-ready #root{/* visible */}
 }
 
 
+
+/* 개인 관찰 기록 */
+.observation-section{margin-top:1rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-card)}
+.observation-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
+.observation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem}
+.observation-add-card{min-height:220px;border:1px dashed var(--gold);border-radius:12px;background:var(--bg-inset);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;padding:1rem;font:inherit}.observation-add-card small{font-size:.72rem;color:var(--muted)}.observation-add-card:hover{border-style:solid;background:color-mix(in oklab,var(--gold) 7%,var(--bg-inset))}
+.observation-card{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.observation-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bg-inset)}
+.observation-card video{width:100%;aspect-ratio:4/3;object-fit:contain;display:block;background:#090909}.observation-media-preview{max-width:100%;max-height:260px;border-radius:9px;background:#090909}.observation-file-help{font-size:.74rem;color:var(--muted);line-height:1.45}
+.observation-card-body{padding:.7rem;display:flex;flex-direction:column;gap:.35rem}
+.observation-code{font-size:.68rem;color:var(--muted);letter-spacing:.04em}
+.observation-details{margin-top:.35rem;border-top:1px solid var(--line);padding-top:.4rem;font-size:.78rem;color:var(--muted)}
+.observation-details summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.45rem}
+.observation-details summary::-webkit-details-marker{display:none}
+.observation-details summary::before{content:'□';font-size:1rem;color:var(--gold)}
+.observation-details[open] summary::before{content:'☑'}
+.observation-form{display:grid;gap:.65rem;margin:.75rem 0;padding:.85rem;border:1px dashed var(--line);border-radius:12px;background:var(--bg-inset)}
+.observation-form input[type=text],.observation-form textarea,.observation-form input[type=date]{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:.65rem;background:var(--bg-card);color:var(--ivory);font:inherit}
+.observation-form textarea{min-height:90px;resize:vertical}
+.observation-photo-preview{max-width:180px;max-height:130px;object-fit:cover;border-radius:8px}
+.observation-empty{padding:1rem;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:.85rem;text-align:center}
+@media(max-width:560px){.observation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.observation-card-body{padding:.55rem}.observation-card-title{font-size:.85rem}}
+
 .media-gallery{margin-top:1.25rem;padding-top:.85rem;border-top:1px solid color-mix(in oklab,var(--gold) 18%,transparent)}
 .media-gallery h2{font-family:var(--serif);font-size:1.15rem;margin:0 0 .65rem;color:var(--gold-soft)}
 .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.65rem}
@@ -836,9 +862,329 @@ body.boot-ready #root{/* visible */}
 
 .lex-nudge{animation:lexGlow 1.6s ease; outline:2px solid var(--gold); border-radius:10px;}
 @keyframes lexGlow{0%,100%{box-shadow:0 0 0 0 rgba(184,149,46,0)}40%{box-shadow:0 0 18px 4px rgba(184,149,46,.75)} }
+
+/* ===== Optional 2020s flat design ===== */
+html.atlas-flat-mode {
+  --bg:#f3f5f8; --bg-elev:#ffffff; --bg-card:#ffffff; --bg-inset:#f7f8fa;
+  --gold:#2563eb; --gold-hi:#1d4ed8; --gold-lo:#1e40af; --gold-soft:#3b82f6;
+  --ivory:#202938; --muted:#657184; --line:#e1e6ee; --danger:#dc2626;
+  --serif:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  color-scheme:light;
+}
+html.atlas-flat-mode[data-atlas-theme="dark"] {
+  --bg:#111827; --bg-elev:#1f2937; --bg-card:#1f2937; --bg-inset:#172131;
+  --gold:#60a5fa; --gold-hi:#93c5fd; --gold-lo:#2563eb; --gold-soft:#93c5fd;
+  --ivory:#f3f4f6; --muted:#aab4c2; --line:#374151; --danger:#f87171;
+  color-scheme:dark;
+}
+html.atlas-flat-mode body,
+html.atlas-flat-mode #root {
+  background:var(--bg) !important; color:var(--ivory) !important;
+  font-family:var(--sans) !important;
+}
+html.atlas-flat-mode #site-bg { display:none !important; }
+html.atlas-flat-mode .site-chrome,
+html.atlas-flat-mode .topbar,
+html.atlas-flat-mode .top-search,
+html.atlas-flat-mode .seg-wrap {
+  background:var(--bg-elev) !important; border-color:var(--line) !important;
+  backdrop-filter:none !important; box-shadow:none !important;
+}
+html.atlas-flat-mode .panel,
+html.atlas-flat-mode .modal,
+html.atlas-flat-mode .drawer,
+html.atlas-flat-mode .rank-row,
+html.atlas-flat-mode .media-card,
+html.atlas-flat-mode .chat-panel {
+  background:var(--bg-card) !important; background-image:none !important;
+  border:1px solid var(--line) !important; border-radius:12px !important;
+  box-shadow:none !important;
+}
+html.atlas-flat-mode .sidebar {
+  background:var(--bg-elev) !important; border-color:var(--line) !important;
+}
+html.atlas-flat-mode .btn,
+html.atlas-flat-mode .icon-btn,
+html.atlas-flat-mode .seg,
+html.atlas-flat-mode .sf-filter,
+html.atlas-flat-mode .tabs-mini button,
+html.atlas-flat-mode .menu-item {
+  background-image:none !important; box-shadow:none !important;
+  text-shadow:none !important; font-family:var(--sans) !important;
+}
+html.atlas-flat-mode .btn-gold,
+html.atlas-flat-mode .btn.on,
+html.atlas-flat-mode .seg.on {
+  background:var(--gold) !important; color:#fff !important;
+  border:1px solid var(--gold) !important; font-weight:650;
+}
+html.atlas-flat-mode[data-atlas-theme="dark"] .btn-gold,
+html.atlas-flat-mode[data-atlas-theme="dark"] .btn.on,
+html.atlas-flat-mode[data-atlas-theme="dark"] .seg.on { color:#101827 !important; }
+html.atlas-flat-mode .btn-line,
+html.atlas-flat-mode .icon-btn,
+html.atlas-flat-mode .seg,
+html.atlas-flat-mode .sf-filter {
+  background:var(--bg-inset) !important; color:var(--ivory) !important;
+  border:1px solid var(--line) !important;
+}
+html.atlas-flat-mode .btn-ghost { color:var(--muted) !important; }
+html.atlas-flat-mode .side-title,
+html.atlas-flat-mode .gold,
+html.atlas-flat-mode .tree-item,
+html.atlas-flat-mode .tree-item.d1,
+html.atlas-flat-mode .tree-item.d2 {
+  background:none !important; background-image:none !important;
+  -webkit-text-fill-color:currentColor !important; color:var(--gold) !important;
+  text-transform:none; letter-spacing:normal;
+}
+html.atlas-flat-mode .tree-item { padding-top:.3rem; padding-bottom:.3rem; }
+html.atlas-flat-mode h1,
+html.atlas-flat-mode h2,
+html.atlas-flat-mode .wiki-body h2,
+html.atlas-flat-mode .fold-head {
+  font-family:var(--sans) !important; font-style:normal !important;
+  color:var(--ivory) !important; letter-spacing:normal;
+}
+html.atlas-flat-mode .field input,
+html.atlas-flat-mode .field textarea,
+html.atlas-flat-mode .field select,
+html.atlas-flat-mode .top-search input,
+html.atlas-flat-mode .panel input#q {
+  background:var(--bg-inset) !important; color:var(--ivory) !important;
+  border:1px solid var(--line) !important; box-shadow:none !important;
+  font-family:var(--sans) !important;
+}
+html.atlas-flat-mode .hero { border:1px solid var(--line) !important; border-radius:12px !important; }
+html.atlas-flat-mode .hero .cap { background:linear-gradient(transparent,rgba(0,0,0,.78)) !important; }
+html.atlas-flat-mode .empty {
+  border:1px dashed var(--line) !important; color:var(--muted) !important;
+}
+html.atlas-flat-mode .tax-tree .tax-item,
+html.atlas-flat-mode .chat-log,
+html.atlas-flat-mode .notif-item,
+html.atlas-flat-mode .guide-thumb,
+html.atlas-flat-mode .profile-sq {
+  border-color:var(--line) !important; background:var(--bg-inset) !important;
+}
+html.atlas-flat-mode .modal-back { background:rgba(15,23,42,.48) !important; }
+html.atlas-flat-mode .toast {
+  background:var(--bg-elev) !important; color:var(--ivory) !important;
+  border:1px solid var(--line) !important; box-shadow:0 8px 28px rgba(0,0,0,.12) !important;
+}
+html.atlas-flat-mode .sf-card:hover,
+html.atlas-flat-mode .sp-cell:hover,
+html.atlas-flat-mode .media-card:hover {
+  transform:translateY(-1px) !important; box-shadow:0 4px 12px rgba(15,23,42,.10) !important;
+}
+html.atlas-flat-mode .btn,
+html.atlas-flat-mode .icon-btn,
+html.atlas-flat-mode .seg,
+html.atlas-flat-mode .tree-item,
+html.atlas-flat-mode .sf-card,
+html.atlas-flat-mode .sp-cell,
+html.atlas-flat-mode .media-card {
+  transition:background-color .14s ease,border-color .14s ease,color .14s ease !important;
+}
+html.atlas-flat-mode #root { padding-bottom:4.5rem; }
+
+.atlas-flat-prompt-backdrop {
+  position:fixed; inset:0; z-index:250; display:flex; align-items:center; justify-content:center;
+  padding:1rem; background:rgba(15,23,42,.52); backdrop-filter:blur(4px);
+}
+.atlas-flat-prompt {
+  width:min(100%,430px); padding:1.25rem; border-radius:16px; background:#fff; color:#202938;
+  border:1px solid #e5eaf1; box-shadow:0 18px 60px rgba(0,0,0,.22);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+}
+.atlas-flat-prompt h2 { margin:0 0 .65rem; color:#172033; font-size:1.2rem; line-height:1.4; font-weight:750; }
+.atlas-flat-prompt p { margin:0; color:#556276; font-size:.94rem; line-height:1.65; }
+.atlas-flat-prompt .atlas-prompt-check { display:flex; align-items:center; gap:.5rem; margin:1rem 0; color:#586579; font-size:.86rem; }
+.atlas-flat-prompt .atlas-prompt-check input { width:17px; height:17px; accent-color:#2563eb; }
+.atlas-flat-prompt .atlas-prompt-actions { display:flex; gap:.55rem; }
+.atlas-flat-prompt button { min-height:42px; flex:1; border-radius:9px; font:600 .9rem system-ui,-apple-system,"Segoe UI",sans-serif; cursor:pointer; }
+.atlas-prompt-primary { border:1px solid #2563eb; background:#2563eb; color:white; }
+.atlas-prompt-secondary { border:1px solid #dce2eb; background:#f8fafc; color:#344054; }
+.atlas-flat-settings { margin:1rem 0 .75rem; padding:.8rem !important; }
+.atlas-flat-settings .atlas-choice-row { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.5rem; }
+.atlas-flat-settings .atlas-theme-sub { margin-top:.8rem; padding-top:.7rem; border-top:1px solid var(--line); }
+.atlas-flat-settings [hidden] { display:none !important; }
+@media(max-width:520px){
+  .atlas-flat-prompt { padding:1.1rem; }
+}
+
+
+.wiki-youtube-embed{width:100%;max-width:860px;margin:1rem auto;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;}
+.wiki-youtube-embed iframe,.wiki-youtube-inline iframe{display:block;width:100%;height:100%;border:0;}
+.wiki-youtube-inline{display:block;width:100%;max-width:860px;aspect-ratio:16/9;margin:.75rem auto;background:#000;border-radius:12px;overflow:hidden;}
+
+/* Ornamental catalog: approachable hobbyist UI */
+.orn-home,.orn-taxonomy{width:min(100%,1120px);margin:0 auto;display:flex;flex-direction:column;gap:1.3rem;padding-bottom:2rem}
+.orn-feature{display:grid;grid-template-columns:1.12fr .88fr;gap:1rem;align-items:stretch;padding:clamp(1.15rem,3vw,2.1rem);border:1px solid var(--line);border-radius:20px;background:var(--bg-card);overflow:hidden}
+.orn-feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.6rem;min-width:0}
+.orn-eyebrow{display:block;color:var(--gold);font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.orn-feature h1{font-size:clamp(1.8rem,4vw,3rem);line-height:1.12;margin:.2rem 0;font-style:normal;letter-spacing:-.04em}
+.orn-feature-copy p,.orn-section-head p,.orn-tax-intro p,.orn-tax-section-head p{max-width:42rem;color:var(--muted);line-height:1.75;margin:0;font-size:.94rem}
+.orn-feature-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.45rem}
+.orn-feature-actions .btn{min-height:42px;padding-inline:1rem}
+.orn-feature-visual{min-width:0;display:flex;flex-direction:column;justify-content:flex-end;gap:.45rem}
+.orn-feature-photo{position:relative;min-height:230px;aspect-ratio:1.45/1;border-radius:15px;overflow:hidden;background:var(--bg-inset);border:1px solid var(--line);cursor:pointer}
+.orn-feature-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.orn-feature-empty{height:100%;min-height:230px;display:grid;place-items:center;color:var(--muted);font-size:.9rem;padding:1rem;text-align:center}
+.orn-feature-caption{display:flex;gap:.55rem;align-items:baseline;flex-wrap:wrap;color:var(--muted);font-size:.82rem;padding:0 .2rem}
+.orn-feature-caption em{font-weight:750;color:var(--ivory);font-family:var(--sans)}
+.orn-section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin:.2rem 0 .1rem}
+.orn-section-head h2,.orn-tax-section-head h2{font-size:clamp(1.3rem,2.7vw,1.8rem);margin:.18rem 0 .3rem;font-style:normal;letter-spacing:-.025em}
+.orn-section-head p{font-size:.86rem}
+.orn-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.orn-category-card{padding:0;overflow:hidden;text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--bg-card);color:var(--ivory);cursor:pointer;display:flex;flex-direction:column;min-width:0;transition:transform .15s,border-color .15s,box-shadow .15s}
+.orn-category-card:hover,.orn-category-card:focus-visible{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 24px rgba(15,23,42,.08);outline:none}
+.orn-category-image{height:145px;position:relative;background:var(--bg-inset);display:grid;place-items:center;overflow:hidden;color:var(--muted);font-size:2rem}
+.orn-category-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.orn-category-info{padding:1rem;display:flex;flex-direction:column;align-items:flex-start;gap:.38rem;flex:1}
+.orn-category-number{font-size:.68rem;color:var(--gold);font-weight:800;letter-spacing:.12em}
+.orn-category-info h3{font-size:1.08rem;line-height:1.3;margin:0;font-style:normal}
+.orn-category-info p{font-size:.81rem;line-height:1.6;color:var(--muted);margin:0;min-height:2.6em}
+.orn-category-count{font-size:.74rem;color:var(--muted);margin-top:auto;padding-top:.4rem}
+.orn-category-link{color:var(--gold);font-size:.84rem;font-weight:750;margin-top:.25rem}
+.orn-quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.orn-quick-links button{display:grid;grid-template-columns:2rem 1fr;grid-template-rows:auto auto;align-items:center;text-align:left;column-gap:.6rem;padding:.85rem;border:1px solid var(--line);border-radius:13px;background:var(--bg-card);color:var(--ivory);cursor:pointer}
+.orn-quick-links button>span{grid-row:1/3;font-size:1.5rem}.orn-quick-links b{font-size:.87rem}.orn-quick-links small{font-size:.73rem;color:var(--muted);margin-top:.12rem}
+.orn-filter-bar{display:flex;gap:.4rem;overflow-x:auto;padding:.15rem 0 .35rem;scrollbar-width:thin}
+.orn-filter{border:1px solid var(--line);border-radius:999px;padding:.55rem .9rem;background:var(--bg-card);color:var(--ivory);font-size:.82rem;white-space:nowrap;cursor:pointer;min-height:38px}
+.orn-filter.active{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:750}
+.orn-species-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
+.orn-species-card{min-width:0;overflow:hidden;text-align:left;padding:0;border:1px solid var(--line);border-radius:13px;background:var(--bg-card);color:var(--ivory);cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.orn-species-card:hover,.orn-species-card:focus-visible{transform:translateY(-2px);border-color:var(--gold);outline:none}
+.orn-species-photo{aspect-ratio:1.2/1;background:var(--bg-inset);overflow:hidden;display:block}
+.orn-species-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.orn-species-meta{padding:.7rem .75rem .8rem;display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.orn-species-meta em{font-size:.82rem;font-weight:750;overflow-wrap:anywhere;color:var(--ivory)}
+.orn-species-meta b{font-size:.77rem;color:var(--muted);font-weight:550}
+.orn-species-meta small{font-size:.65rem;color:var(--muted);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orn-pager{display:flex;justify-content:center;align-items:center;gap:.8rem;margin:.3rem 0}.orn-pager span{font-size:.82rem;color:var(--muted);min-width:3.5rem;text-align:center}
+.orn-empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:12px;padding:1.3rem;text-align:center;color:var(--muted);line-height:1.7;font-size:.9rem}.orn-empty span{font-size:.8rem}.orn-empty.compact{padding:.8rem}
+.orn-login-note{padding:.75rem 1rem}.orn-login-note strong{color:var(--gold)}
+.orn-tax-intro{padding:1.35rem clamp(1rem,3vw,1.8rem);border:1px solid var(--line);border-radius:17px;background:var(--bg-card)}
+.orn-tax-intro h1{font-size:clamp(1.5rem,3vw,2.2rem);font-style:normal;letter-spacing:-.03em;margin:.22rem 0 .45rem}
+.orn-tax-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.orn-tax-nav-card{display:flex;flex-direction:column;gap:.25rem;align-items:flex-start;padding:.9rem 1rem;border:1px solid var(--line);border-radius:13px;background:var(--bg-card);color:var(--ivory);cursor:pointer;text-align:left;min-height:90px}
+.orn-tax-nav-card>span{color:var(--gold);font-size:.7rem;font-weight:800}.orn-tax-nav-card b{font-size:.92rem}.orn-tax-nav-card small{font-size:.72rem;color:var(--muted)}
+.orn-tax-section{scroll-margin-top:1rem;padding:1rem;border:1px solid var(--line);border-radius:16px;background:var(--bg-card);display:flex;flex-direction:column;gap:.85rem}
+.orn-tax-section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem}.orn-tax-section-head p{font-size:.83rem}.orn-tax-count{font-size:.78rem;color:var(--muted);white-space:nowrap}
+.orn-tax-unit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem}
+.orn-tax-unit{display:flex;min-width:0;align-items:center;gap:.75rem;padding:.65rem;border:1px solid var(--line);border-radius:12px;background:var(--bg-inset);color:var(--ivory);text-align:left;cursor:pointer}
+.orn-tax-unit:hover,.orn-tax-unit:focus-visible{border-color:var(--gold);outline:none}
+.orn-tax-unit-image{width:76px;height:68px;flex:0 0 76px;border-radius:8px;background:var(--bg-card);overflow:hidden;display:grid;place-items:center;color:var(--muted)}
+.orn-tax-unit-image img{width:100%;height:100%;object-fit:cover}
+.orn-tax-unit-copy{display:flex;flex-direction:column;gap:.12rem;min-width:0}.orn-tax-unit-copy small{font-size:.66rem;color:var(--muted)}.orn-tax-unit-copy em{font-size:.82rem;font-weight:750;overflow-wrap:anywhere}.orn-tax-unit-copy b{font-size:.72rem;color:var(--muted);font-weight:550}.orn-tax-unit-copy>span{font-size:.69rem;color:var(--gold);margin-top:.18rem}
+.orn-tax-rule{padding:.8rem .95rem;border-radius:11px;background:var(--bg-inset);border:1px solid var(--line);font-size:.83rem;line-height:1.7}.orn-tax-rule b{color:var(--gold)}.orn-tax-rule p{margin:.25rem 0 0;color:var(--muted)}
+.orn-tax-subgroup{display:flex;flex-direction:column;gap:.55rem}.orn-tax-subhead{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.2rem .8rem}.orn-tax-subhead h3{font-size:1rem;margin:0}.orn-tax-subhead>span{font-size:.75rem;color:var(--muted)}.orn-tax-subhead p{grid-column:1/-1;color:var(--muted);font-size:.77rem;margin:0}
+.orn-tax-glossary{align-self:flex-start;border:0;background:transparent;color:var(--gold);font-weight:700;padding:.25rem 0;cursor:pointer;font-size:.8rem}
+.orn-tax-glossary span{margin-left:.3rem}
+@media(max-width:850px){.orn-species-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.orn-tax-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.orn-category-image{height:120px}}
+@media(max-width:620px){.orn-feature{grid-template-columns:1fr;padding:1rem}.orn-feature-visual{order:-1}.orn-feature-photo{min-height:190px;aspect-ratio:1.7/1}.orn-category-grid{grid-template-columns:1fr;gap:.65rem}.orn-category-card{display:grid;grid-template-columns:112px 1fr;min-height:126px}.orn-category-image{height:100%;min-height:126px}.orn-category-info{padding:.7rem .8rem}.orn-category-info p{min-height:0;font-size:.76rem}.orn-quick-links{grid-template-columns:1fr}.orn-quick-links button{padding:.7rem}.orn-species-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.orn-species-meta{padding:.58rem}.orn-tax-nav{grid-template-columns:1fr}.orn-tax-nav-card{min-height:70px}.orn-tax-unit-grid{grid-template-columns:1fr}.orn-tax-section{padding:.8rem}.orn-tax-section-head{align-items:flex-start}.orn-tax-unit-image{width:68px;height:62px;flex-basis:68px}}
+@media(prefers-reduced-motion:reduce){.orn-category-card,.orn-species-card{transition:none!important}.orn-category-card:hover,.orn-species-card:hover{transform:none!important}}
+
+
+/* Rebuilt ornamental atlas navigation and category pages */
+.seg-wrap{scrollbar-width:thin;}
+.seg-wrap .seg{white-space:nowrap;flex:0 0 auto;}
+.orn-home-rebuilt .orn-feature{min-height:330px;}
+.orn-home-rebuilt .orn-feature-copy h1{letter-spacing:-.045em;}
+.orn-slide-controls{position:absolute;right:.65rem;bottom:.65rem;display:flex;gap:.35rem;z-index:2;}
+.orn-slide-controls button{width:38px;height:38px;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1.5rem;cursor:pointer;}
+.orn-category-grid-rebuilt{grid-template-columns:repeat(3,minmax(0,1fr));}
+.orn-category-page{max-width:1180px;margin:0 auto;}
+.orn-category-intro{padding:1.5rem 1.4rem;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,var(--panel),var(--bg-inset));margin-bottom:1rem;}
+.orn-category-intro h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:.25rem 0 .4rem;font-style:normal;letter-spacing:-.04em;}
+.orn-category-intro p{color:var(--muted);margin:0;line-height:1.6;}
+.orn-category-stats{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;}
+.orn-category-stats span{padding:.42rem .7rem;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:.82rem;color:var(--muted);}
+.orn-category-stats b{color:var(--text);font-variant-numeric:tabular-nums;margin-right:.2rem;}
+.orn-category-search{position:sticky;top:calc(var(--topbar-height,60px) + .35rem);z-index:12;background:var(--bg);padding:.8rem .85rem;border:1px solid var(--line);border-radius:14px;margin-bottom:1rem;box-shadow:0 5px 20px rgba(0,0,0,.06);}
+.orn-category-search label{display:block;font-weight:700;margin-bottom:.45rem;font-size:.9rem;}
+.orn-category-searchbox{display:flex;align-items:center;gap:.45rem;border:1px solid var(--line);background:var(--bg-inset);border-radius:10px;padding:.25rem .4rem .25rem .7rem;}
+.orn-category-searchbox>span{font-size:1.3rem;color:var(--muted);}
+.orn-category-searchbox input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;padding:.55rem .1rem;}
+.orn-category-search>small{display:block;margin-top:.4rem;}
+.orn-category-results{margin:1rem 0 1.4rem;}
+.orn-category-results-head,.orn-category-guides-head{display:flex;align-items:end;justify-content:space-between;gap:.8rem;margin:.4rem 0 .7rem;}
+.orn-category-results-head h2,.orn-category-guides-head h2{margin:0;font-size:1.25rem;}
+.orn-category-species-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+.orn-species-card-wide{min-width:0;}
+.orn-no-photo{display:grid;place-items:center;width:100%;height:100%;font-size:2rem;background:var(--bg-inset);}
+.orn-category-guides-head{margin-top:1.6rem;align-items:center;}
+.orn-category-guides-head p{font-size:.84rem;color:var(--muted);margin:.25rem 0 0;}
+.orn-related-guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;}
+.orn-related-guide{margin:0;}
+.orn-classification-extra{margin-top:.8rem;border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;background:var(--panel);}
+.orn-classification-extra summary{cursor:pointer;font-weight:700;color:var(--gold);padding:.2rem;}
+.orn-classification-extra .orn-tax-unit-grid{margin-top:.7rem;}
+@media(max-width:760px){
+ .orn-category-grid-rebuilt{grid-template-columns:1fr;}
+ .orn-category-species-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .orn-related-guides{grid-template-columns:1fr;}
+ .orn-category-search{top:0;}
+ .orn-category-intro{padding:1.15rem 1rem;}
+ .orn-category-guides-head{align-items:flex-start;flex-direction:column;}
+}
+.orn-species-list-fold{border:1px solid var(--line);border-radius:13px;background:var(--panel);overflow:hidden;}
+.orn-species-list-fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem .95rem;font-weight:700;color:var(--gold);}
+.orn-species-list-fold summary::-webkit-details-marker{display:none;}
+.orn-species-list-fold summary::after{content:"＋";font-size:1.05rem;color:var(--muted);}
+.orn-species-list-fold[open] summary::after{content:"−";}
+.orn-species-list-fold summary [data-fold-count]{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:auto;}
+.orn-species-list-fold .orn-category-species-grid{padding:.2rem .7rem .8rem;}
+
+.orn-category-subtabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:.8rem 0 1rem;}
+.orn-category-document{margin:.4rem 0 1rem;}
+.orn-category-document-head h2{margin:.15rem 0 .25rem;font-size:1.3rem;}
+.orn-category-document-head p{margin:.2rem 0 .8rem;font-size:.8rem;}
+.orn-category-document-body{min-height:8rem;}
+.orn-doc-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.75rem;}
+.orn-habitat-filter{display:flex;gap:.35rem;flex-wrap:wrap;margin:.55rem 0 .85rem;}
+.orn-category-more-wrap{display:flex;justify-content:center;margin:.8rem 0 1rem;}
+.orn-habitat-admin{margin-top:.55rem;padding:.65rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);}
+.orn-habitat-admin .field select{width:100%;min-height:36px;background:var(--bg-inset);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;}
+@media(max-width:760px){.orn-category-subtabs{position:sticky;top:var(--mobile-tabs-top,0);z-index:8;background:var(--bg);padding:.35rem 0;}.orn-category-subtabs .btn{flex:1;}}
 </style>
 
 
+<script>
+(function(){
+  try {
+    // 네 도감이 공유하는 기기별 설정. 같은 사이트(origin)의 다른 도감에서도 함께 사용한다.
+    var sharedPrefix = "atlasStylePrefs:shared:v1:";
+    var legacyPrefix = "atlasStylePrefs:" + encodeURIComponent(document.title || location.pathname) + ":";
+    function getPref(key, fallback){
+      var value = localStorage.getItem(sharedPrefix + key);
+      if (value === null) {
+        var legacy = localStorage.getItem(legacyPrefix + key);
+        if (legacy !== null) {
+          value = legacy;
+          localStorage.setItem(sharedPrefix + key, legacy);
+        }
+      }
+      return value === null ? fallback : value;
+    }
+    var mode = getPref("mode", "flat");
+    var systemDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var theme = systemDark ? "dark" : "light";
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta && !document.documentElement.hasAttribute("data-atlas-original-theme-color")) {
+      document.documentElement.setAttribute("data-atlas-original-theme-color", themeMeta.content || "");
+    }
+    if (mode === "flat") {
+      document.documentElement.classList.add("atlas-flat-mode");
+      document.documentElement.setAttribute("data-atlas-theme", theme);
+      if (themeMeta) themeMeta.content = theme === "dark" ? "#111827" : "#f3f5f8";
+    }
+  } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <div id="site-bg" aria-hidden="true">
@@ -944,7 +1290,8 @@ function taxonMatchesCladeFilter(taxon, filter){
 }
 
 const ORN_RULES = {
-  landFamilies:["Gecarcinidae","Coenobitidae"], landGenera:["Geograpsus"],
+  landFamilies:["Gecarcinidae"], landGenera:["Geograpsus"],
+  hermitFamilies:["Coenobitidae"],
   smallFamilies:["Glyptograpsidae"], smallGenera:["Sesarmops","Eriocheir","Ptychognathus"],
   smallSpecies:["Metopaulias depressus","Sesarma bidentatum"],
   largeGenera:["Geosesarma"],
@@ -954,9 +1301,10 @@ const ORN_RULES = {
   thoSuper:["Grapsoidea","Ocypodoidea","Pinnotheroidea","Cryptochiroidea","Hymenosomatoidea"]
 };
 const ORN_HOME = [
-  {id:"landcrab", label:"랜드크랩", sub:"속 단위 · Gecarcinidae · Coenobitidae · Geograpsus"},
-  {id:"largeegg", label:"대란형 민물크랩", sub:"상과·과 단위 · Geosesarma속만 별도"},
-  {id:"smallegg", label:"소란형 해수~기수•민물 크랩", sub:"속 단위 · Thoracotremata & True freshwater crab"}
+  {id:"landcrab", label:"랜드크랩", sub:"육지 생활에 적응한 게 무리"},
+  {id:"hermit", label:"소라게 및 코코넛 크랩", sub:"Coenobitidae에 속하는 소라게와 코코넛크랩"},
+  {id:"largeegg", label:"대란형 민물크랩", sub:"대형 민물게와 진정담수게 계통"},
+  {id:"smallegg", label:"소란형 담수·기수·해수 크랩", sub:"Thoracotremata 전체와 관리자가 고른 일부 Heterotremata"}
 ];
 function _sciName(t){ return String(t&&t.scientificName||"").replace(/^†\s*/,""); }
 function _hasSci(t, name){
@@ -968,6 +1316,9 @@ function _hasSci(t, name){
     cur=cur.parentId?S.taxa[cur.parentId]:null;
   }
   return false;
+}
+function isAnomuraTaxon(t){
+  return !!(t && _hasSci(t,"Anomura"));
 }
 function isTrueFwTaxon(t){
   return !!(t && (ORN_RULES.trueFwSuper.some(n=>_hasSci(t,n)) || ORN_RULES.trueFwFamilies.some(n=>_hasSci(t,n))));
@@ -982,21 +1333,152 @@ function isThoFwClade(t){
   if(n.includes("thoracotrem") || n.includes("true freshwater")) return true;
   return isThoTaxon(t) || isTrueFwTaxon(t);
 }
-function isOrnamentalListed(t){
-  return !!(t && (t.inOrnamental || isCoenobitidaeLineage(t)));
-}
 function isMarineHeterotremata(t){
+  if(!t) return false;
   const cl=cladeOf(t);
   const n=String((cl&&cl.scientificName)||"").toLowerCase();
-  if(n.includes("heterotrem") && !n.includes("freshwater") && !n.includes("thoracotrem")) return true;
+  return n.includes("heterotrem") && !n.includes("freshwater") && !n.includes("thoracotrem");
+}
+function hasOrnamentalFlagInLineage(t){
+  let cur=t, g=0, seen=new Set();
+  while(cur && g++<24 && !seen.has(cur.id)){
+    seen.add(cur.id);
+    if(cur.inOrnamental) return true;
+    cur=cur.parentId?S.taxa[cur.parentId]:null;
+  }
   return false;
 }
+function getOrnamentalCatalogData(){
+  const taxaMap=S.taxa||{};
+  const cached=S._ornCatalogData;
+  if(cached && cached.taxaMap===taxaMap) return cached;
+
+  const all=Object.values(taxaMap);
+  const childrenByParent=new Map();
+  for(const t of all){
+    if(!t || !t.parentId) continue;
+    const k=String(t.parentId);
+    if(!childrenByParent.has(k)) childrenByParent.set(k,[]);
+    childrenByParent.get(k).push(t);
+  }
+
+  // Heterotremata의 관리자 채택 표시는 해당 분류군의 하위 계통 전체에 적용한다.
+  // 상위 계통은 탐색 경로로만 함께 포함한다.
+  const marked=all.filter(t=>t && t.inOrnamental && isMarineHeterotremata(t));
+  const selectedIds=new Set();
+  for(const root of marked){
+    let cur=root, guard=0, seen=new Set();
+    while(cur && guard++<24 && !seen.has(String(cur.id))){
+      const id=String(cur.id); seen.add(id); selectedIds.add(id);
+      cur=cur.parentId?taxaMap[cur.parentId]:null;
+    }
+  }
+  const queue=marked.map(t=>String(t.id));
+  const descended=new Set();
+  while(queue.length){
+    const id=queue.pop();
+    if(descended.has(id)) continue;
+    descended.add(id); selectedIds.add(id);
+    const kids=childrenByParent.get(id)||[];
+    for(const kid of kids) queue.push(String(kid.id));
+  }
+
+  const categoryById=new Map();
+  const isHermit=t=>ORN_RULES.hermitFamilies.some(n=>_hasSci(t,n));
+  const isLand=t=>ORN_RULES.landGenera.some(n=>_hasSci(t,n)) || ORN_RULES.landFamilies.some(n=>_hasSci(t,n));
+  const isLarge=t=>ORN_RULES.largeGenera.some(n=>_hasSci(t,n)) || ORN_RULES.largeFamilies.some(n=>_hasSci(t,n)) || isTrueFwTaxon(t);
+  for(const t of all){
+    if(!t) continue;
+    const id=String(t.id);
+    let cat='excluded';
+    if(isHermit(t)) cat='hermit';
+    else if(isLand(t)) cat='landcrab';
+    else if(isLarge(t)) cat='largeegg';
+    else if(isThoracoLineage(t)) cat='smallegg';
+    else if(isMarineHeterotremata(t) && selectedIds.has(id)) cat='smallegg';
+    else if(isAnomuraTaxon(t)) cat='anomura';
+    categoryById.set(id,cat);
+  }
+
+  const unitsByCategory={landcrab:[],hermit:[],largeegg:[],smallegg:[]};
+  const push=(cat,t)=>{
+    if(!t || !unitsByCategory[cat]) return;
+    if(!unitsByCategory[cat].some(x=>String(x.id)===String(t.id))) unitsByCategory[cat].push(t);
+  };
+  const sciSort=(a,b)=>_sciName(a).localeCompare(_sciName(b));
+
+  // 랜드크랩: 속을 중심으로 하고, 상위 속이 없는 종은 직접 표시한다.
+  all.filter(t=>t.rank==='genus' && categoryById.get(String(t.id))==='landcrab').sort(sciSort).forEach(t=>push('landcrab',t));
+  all.filter(t=>t.rank==='species' && categoryById.get(String(t.id))==='landcrab' && !ancestorOfRank(t,'genus')).sort(sciSort).forEach(t=>push('landcrab',t));
+
+  // 소라게·코코넛크랩: Coenobitidae 과와 그 하위 속을 별도 카테고리로 표시한다.
+  all.filter(t=>t.rank==='family' && categoryById.get(String(t.id))==='hermit').sort(sciSort).forEach(t=>push('hermit',t));
+  all.filter(t=>t.rank==='genus' && categoryById.get(String(t.id))==='hermit').sort(sciSort).forEach(t=>push('hermit',t));
+  all.filter(t=>t.rank==='species' && categoryById.get(String(t.id))==='hermit' && !ancestorOfRank(t,'genus')).sort(sciSort).forEach(t=>push('hermit',t));
+
+  // 대란형 민물크랩: 대표 상과·과와 별도로 지정한 속을 표시한다.
+  const largeFamilies=all.filter(t=>t.rank==='family' && categoryById.get(String(t.id))==='largeegg' &&
+    (ORN_RULES.largeFamilies.some(n=>_sciName(t).toLowerCase()===n.toLowerCase()) ||
+     ORN_RULES.trueFwFamilies.some(n=>_sciName(t).toLowerCase()===n.toLowerCase()) || isTrueFwTaxon(t)));
+  const largeSupers=[];
+  for(const f of largeFamilies){
+    const sf=ancestorOfRank(f,'superfamily');
+    if(sf && categoryById.get(String(sf.id))==='largeegg' && !largeSupers.some(x=>String(x.id)===String(sf.id))) largeSupers.push(sf);
+  }
+  for(const name of ORN_RULES.trueFwSuper){
+    const sf=all.find(t=>t.rank==='superfamily' && _sciName(t).toLowerCase()===name.toLowerCase());
+    if(sf && categoryById.get(String(sf.id))==='largeegg' && !largeSupers.some(x=>String(x.id)===String(sf.id))) largeSupers.push(sf);
+  }
+  largeSupers.sort(sciSort).forEach(sf=>{
+    push('largeegg',sf);
+    largeFamilies.filter(f=>String((ancestorOfRank(f,'superfamily')||{}).id)===String(sf.id)).sort(sciSort).forEach(f=>push('largeegg',f));
+  });
+  largeFamilies.filter(f=>!ancestorOfRank(f,'superfamily')).sort(sciSort).forEach(f=>push('largeegg',f));
+  all.filter(t=>t.rank==='genus' && ORN_RULES.largeGenera.some(n=>_sciName(t).toLowerCase()===n.toLowerCase())).sort(sciSort).forEach(t=>push('largeegg',t));
+
+  // 소란형: Thoracotremata 전체 + 관리자가 채택한 Heterotremata 계통만 표시.
+  const smallGenera=all.filter(t=>t.rank==='genus' && categoryById.get(String(t.id))==='smallegg').sort(sciSort);
+  smallGenera.forEach(t=>push('smallegg',t));
+  const hasSmallGenusDescendant=new Set();
+  for(const genus of smallGenera){
+    let cur=genus.parentId?taxaMap[genus.parentId]:null, guard=0, seen=new Set();
+    while(cur && guard++<24 && !seen.has(String(cur.id))){
+      const id=String(cur.id); seen.add(id); hasSmallGenusDescendant.add(id);
+      cur=cur.parentId?taxaMap[cur.parentId]:null;
+    }
+  }
+  all.filter(t=>(t.rank==='family'||t.rank==='superfamily'||t.rank==='subfamily') &&
+    categoryById.get(String(t.id))==='smallegg' && !hasSmallGenusDescendant.has(String(t.id)))
+    .sort(sciSort).forEach(t=>push('smallegg',t));
+  all.filter(t=>t.rank==='species' && categoryById.get(String(t.id))==='smallegg' && !ancestorOfRank(t,'genus'))
+    .sort(sciSort).forEach(t=>push('smallegg',t));
+
+  const speciesByCategory={landcrab:[],hermit:[],largeegg:[],smallegg:[]};
+  const photoSpeciesByCategory={landcrab:[],hermit:[],largeegg:[],smallegg:[]};
+  for(const t of all){
+    if(!t || t.rank!=='species' || !lifeVisible(t)) continue;
+    const cat=categoryById.get(String(t.id));
+    if(!speciesByCategory[cat]) continue;
+    speciesByCategory[cat].push(t);
+    if(t.profileImageUrl) photoSpeciesByCategory[cat].push(t);
+  }
+
+  const data={taxaMap,all,selectedIds,categoryById,unitsByCategory,speciesByCategory,photoSpeciesByCategory};
+  S._ornCatalogData=data;
+  return data;
+}
+function selectedHeterotremataLineageIds(){
+  return getOrnamentalCatalogData().selectedIds;
+}
+function isOrnamentalListed(t){
+  if(!t) return false;
+  if(t.inOrnamental || isCoenobitidaeLineage(t)) return true;
+  const cat=ornCatOf(t);
+  return cat!=='excluded';
+}
 function ornCatOf(t){
-  if(!t) return "marine";
-  if(ORN_RULES.landGenera.some(n=>_hasSci(t,n)) || ORN_RULES.landFamilies.some(n=>_hasSci(t,n))) return "landcrab";
-  if(ORN_RULES.largeGenera.some(n=>_hasSci(t,n)) || ORN_RULES.largeFamilies.some(n=>_hasSci(t,n)) || isTrueFwTaxon(t)) return "largeegg";
-  if(t.inOrnamental || isThoTaxon(t) || isThoFwClade(t) || isMarineHeterotremata(t)) return "smallegg";
-  return "marine";
+  if(!t) return 'excluded';
+  return getOrnamentalCatalogData().categoryById.get(String(t.id)) || 'excluded';
 }
 function ornPriority(t){
   if(t && t.inOrnamental) return 2;
@@ -1009,36 +1491,10 @@ function findTaxonBySci(name, rank){
   return Object.values(S.taxa||{}).find(t=>_sciName(t).toLowerCase()===n && (!rank || t.rank===rank));
 }
 function ornUnits(cat){
-  const units=[], seen=new Set();
-  const listed=t=>t && t.inOrnamental;
-  const push=t=>{ if(listed(t) && !seen.has(t.id)){ seen.add(t.id); units.push(t); } };
-  if(cat==="landcrab"){
-    Object.values(S.taxa).filter(x=>x.rank==="genus" && listed(x) && (_hasSci(x,"Gecarcinidae")||ORN_RULES.landGenera.some(n=>_sciName(x).toLowerCase()===n.toLowerCase()||_hasSci(x,n)))).forEach(g=>{
-      push(g);
-      childrenOf(g.id).filter(sp=>sp.rank==="species" && listed(sp)).sort((a,b)=>_sciName(a).localeCompare(_sciName(b))).forEach(push);
-    });
-  } else if(cat==="largeegg"){
-    const fams=Object.values(S.taxa).filter(x=>x.rank==="family" && listed(x) && (ORN_RULES.largeFamilies.some(n=>_sciName(x).toLowerCase()===n.toLowerCase()) || ORN_RULES.trueFwFamilies.some(n=>_sciName(x).toLowerCase()===n.toLowerCase()) || isTrueFwTaxon(x)));
-    const supers=[];
-    fams.forEach(f=>{
-      const sf=ancestorOfRank(f,"superfamily");
-      if(sf && listed(sf) && !supers.find(x=>x.id===sf.id)) supers.push(sf);
-    });
-    ORN_RULES.trueFwSuper.forEach(n=>{ const t=findTaxonBySci(n,"superfamily"); if(listed(t) && !supers.find(x=>x.id===t.id)) supers.push(t); });
-    supers.sort((a,b)=>_sciName(a).localeCompare(_sciName(b))).forEach(sf=>{
-      push(sf);
-      fams.filter(f=>(ancestorOfRank(f,"superfamily")||{}).id===sf.id).sort((a,b)=>_sciName(a).localeCompare(_sciName(b))).forEach(push);
-    });
-    fams.filter(f=>!ancestorOfRank(f,"superfamily")).forEach(push);
-    ORN_RULES.largeGenera.forEach(n=>push(findTaxonBySci(n,"genus")));
-  } else if(cat==="smallegg"){
-    Object.values(S.taxa).filter(x=>x.rank==="genus" && ornCatOf(x)!=="landcrab" && ornCatOf(x)!=="largeegg").forEach(g=>{
-      const kids=childrenOf(g.id).some(sp=>sp.rank==="species" && listed(sp));
-      if(listed(g) || kids) push(g);
-    });
-  }
-  return units;
+  const data=getOrnamentalCatalogData();
+  return data.unitsByCategory[cat] || [];
 }
+
 function tradeInfo(id){
   const m=(S.ornTrade||{})[id];
   return m || {inTrade:false, locked:false, lockNote:"", markedBy:[]};
@@ -1069,11 +1525,23 @@ function validParentRanks(rank){
   return [];
 }
 
-const SEGS = [{id:"home",label:"홈"},{id:"taxonomy",label:"종류"},{id:"guides",label:"커뮤니티 가이드"},{id:"slides",label:"갤러리"},{id:"chat",label:"토론"},{id:"lexicon",label:"용어사전"},{id:"rankings",label:"기여 순위"},{id:"mypage",label:"마이"}];
+const SEGS = [
+  {id:"home",label:"홈"},
+  {id:"landcrab",label:"랜드크랩"},
+  {id:"hermit",label:"소라게 및 코코넛 크랩"},
+  {id:"largeegg",label:"대란형 민물크랩"},
+  {id:"smallegg",label:"소란형 담수·기수·해수 크랩"},
+  {id:"taxonomy",label:"분류"},
+  {id:"guides",label:"가이드"},
+  {id:"observations",label:"관찰"},
+  {id:"chat",label:"토론창"},
+  {id:"slides",label:"갤러리"},
+  {id:"rankings",label:"기여 순위"}
+];
 
 let _prevTaxonId=null;
 let _bootRitualDone=false;
-const S = { ready:false, loading:true, session:null, profile:null, taxa:{}, revisions:[], lifeFilter:"all", entered:false, siteLinkKorean:"", siteLinkOrnamental:"", siteLinkCrayfish:"", siteLinkDecapoda:"", segment:"home", sidebarOpen:true, segOpen:true, notifOpen:false, notifTab:"mine", notifFilter:"all", notifications:[], unread:0, view:null, slide:0, slideGallery:"all", slideFs:false, slideAuto:true, slideFade:true, slideMs:4500, slideTimer:null, modal:null, toast:"", rankings:[], guestPw:DEFAULT_GUEST_PW, bannedWords:[], carrierIps:[], search:"", speciesPage:0, editLock:(function(){try{return localStorage.getItem("edit_lock")||"off";}catch(e){return "off";}})(), sfCladeFilter:"all", sectionFold:{}, dismissedNotifs:JSON.parse(localStorage.getItem("brachy_dismissed_notifs")||"[]"), chatMode:"public", chatPeer:null, chatMention:"", publicChatResetDays:7, ornTrade:{}, ornSuggestions:[] };
+const S = { ready:false, loading:true, session:null, profile:null, taxa:{}, revisions:[], lifeFilter:"all", entered:false, siteLinkKorean:"", siteLinkOrnamental:"", siteLinkCrayfish:"", siteLinkDecapoda:"", segment:"home", sidebarOpen:true, segOpen:true, notifOpen:false, notifTab:"mine", notifFilter:"all", notifications:[], unread:0, view:null, slide:0, slideGallery:"all", slideFs:false, slideAuto:true, slideFade:true, slideMs:4500, slideTimer:null, modal:null, toast:"", rankings:[], guestPw:DEFAULT_GUEST_PW, bannedWords:[], carrierIps:[], search:"", speciesPage:0, editLock:(function(){try{return localStorage.getItem("edit_lock")||"off";}catch(e){return "off";}})(), sfCladeFilter:"all", sectionFold:{}, dismissedNotifs:JSON.parse(localStorage.getItem("brachy_dismissed_notifs")||"[]"), chatMode:"public", chatPeer:null, chatMention:"", publicChatResetDays:7, ornTrade:{}, ornSuggestions:[], ornCategoryDocs:{}, ornHabitats:{}, categorySubtab:{}, categoryDocEditCat:null, categoryDocDraft:"", categoryDocDraftTitle:"", categoryHabitatFilter:{}, categoryPageByCat:{}, categorySearchByCat:{} };
 
 function linkify(text){
   const s=String(text||"");
@@ -1086,7 +1554,6 @@ function linkify(text){
 }
 const esc = s => String(s??"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const toast = m => {
-  try{ sfx("success"); }catch(e){}
   S.toast=m;
   // 모달이 열려 있으면 전체 render 금지 (pending 상태·페이드 반복 방지)
   try{
@@ -1119,6 +1586,89 @@ function formatStaffNick(name, role){
 }
 
 const isLogged = () => !!S.session?.user;
+// 도감별 편애 기능: 편애 상태 자체는 최고 관리자에게만 반환하고,
+// 일반 방문자에게는 서버가 섞어서 만든 노출 순서만 전달한다.
+function applyCatalogSpeciesOrder(list){
+  const order=S.catalogSpeciesOrderIndex||{};
+  if(!list || !list.length || !Object.keys(order).length) return (list||[]).slice();
+  const out=list.slice();
+  const positions=[];
+  const species=[];
+  out.forEach((item,index)=>{
+    if(item && item.rank==="species" && order[item.id]!=null) { positions.push(index); species.push(item); }
+  });
+  species.sort((a,b)=>{
+    const ai=order[a.id], bi=order[b.id];
+    if(ai==null && bi==null) return 0;
+    if(ai==null) return 1;
+    if(bi==null) return -1;
+    return ai-bi;
+  });
+  positions.forEach((pos,index)=>{ out[pos]=species[index]; });
+  return out;
+}
+function catalogSpeciesCandidateIds(){
+  // 홈에 실제 노출 가능한 프로필 사진 보유 종만 편애 추첨 후보로 삼는다.
+  // 사진이 없는 종은 40종 우선 노출 집단에 들어갈 수 없다.
+  return [...new Set(Object.values(S.taxa||{})
+    .filter(t=>t && t.rank==="species" && t.profileImageUrl && lifeVisible(t) && isOrnamentalListed(t) && ornCatOf(t)!=="excluded")
+    .map(t=>String(t.id)))];
+}
+async function refreshCatalogSpeciesOrder(){
+  const ids=catalogSpeciesCandidateIds();
+  const {data,error}=await sb.rpc("order_catalog_species",{
+    p_catalog_key:SITE_KIND,
+    p_taxon_ids:ids
+  });
+  if(error) throw error;
+  const order=Array.isArray(data)?data.map(String):[];
+  const index={};
+  order.forEach((id,i)=>{ index[id]=i; });
+  S.catalogSpeciesOrder=order;
+  S.catalogSpeciesOrderIndex=index;
+  return order;
+}
+async function loadCatalogFavoriteData(){
+  S.catalogFavorites={};
+  S.catalogSpeciesOrder=[];
+  S.catalogSpeciesOrderIndex={};
+  try{
+    await refreshCatalogSpeciesOrder();
+    // 편애 목록 자체는 최고 관리자 화면에서만 읽는다.
+    if(isAdmin()){
+      const {data,error}=await sb.rpc("list_catalog_species_favorites",{p_catalog_key:SITE_KIND});
+      if(error) throw error;
+      (Array.isArray(data)?data:[]).forEach(id=>{ S.catalogFavorites[String(id)]=true; });
+    }
+  }catch(e){
+    console.warn("catalog favorites",e);
+    S.catalogSpeciesOrder=[];
+    S.catalogSpeciesOrderIndex={};
+    S.catalogFavorites=S.catalogFavorites||{};
+  }
+}
+async function toggleCatalogSpeciesFavorite(taxon){
+  if(!isAdmin() || !taxon || taxon.rank!=="species") return;
+  const was=!!(S.catalogFavorites && S.catalogFavorites[taxon.id]);
+  try{
+    const {error}=await sb.rpc("set_catalog_species_favorite",{
+      p_catalog_key:SITE_KIND,
+      p_taxon_id:String(taxon.id),
+      p_favored:!was
+    });
+    if(error) throw error;
+    if(!S.catalogFavorites) S.catalogFavorites={};
+    if(was) delete S.catalogFavorites[taxon.id];
+    else S.catalogFavorites[taxon.id]=true;
+    await refreshCatalogSpeciesOrder();
+    toast(was?"이 도감의 편애를 해제했다":"이 도감의 편애 목록에 추가했다");
+    render();
+  }catch(e){
+    console.warn("toggle catalog favorite",e);
+    alert("편애 설정을 저장하지 못했다. 편애 기능 SQL이 실행되었는지 확인해 주세요.\\n\\n"+(e.message||e));
+  }
+}
+
 const isBlocked = () => !!(S.profile && (S.profile.is_blocked || (S.profile.blocked_until && new Date(S.profile.blocked_until)>new Date())));
 const BLOCK_DURATIONS = [
   { id:"3h", label:"3시간", ms:3*3600e3 },
@@ -1379,9 +1929,9 @@ function arrangeDecapodaMix(list, key, isCrab, idOf){
 }
 function slideGalleryPhotos(){
   const g=S.slideGallery||"all";
-  let list=Object.values(S.taxa).filter(t=>t.rank==="species"&&t.profileImageUrl&&t.inOrnamental);
-  if(g==="landcrab" || g==="largeegg" || g==="smallegg") list=list.filter(t=>ornCatOf(t)===g);
-  return shuffleStable(list, "gal-"+(S.slideGallery||"all"), t=>t.id);
+  let list=Object.values(S.taxa).filter(t=>t.rank==="species"&&t.profileImageUrl&&lifeVisible(t)&&isOrnamentalListed(t)&&ornCatOf(t)!=="excluded");
+  if(["landcrab","hermit","largeegg","smallegg"].includes(g)) list=list.filter(t=>ornCatOf(t)===g);
+  return applyCatalogSpeciesOrder(shuffleStable(list, "gal-"+(S.slideGallery||"all"), t=>t.id));
 }
 function maybeCollapseToSuperfamily(taxon){
   // 상과에 과가 하나뿐이면 과 문서 → 상과로
@@ -1441,7 +1991,7 @@ function appendSubfamilyGenusTree(container, familyTaxon){
   container.appendChild(root);
 }
 
-function childrenOf(pid){ return Object.values(S.taxa).filter(t=>t.parentId===pid).sort((a,b)=>RANK_ORDER.indexOf(a.rank)-RANK_ORDER.indexOf(b.rank)||(a.catalogNo??999)-(b.catalogNo??999)||a.scientificName.localeCompare(b.scientificName)); }
+function childrenOf(pid){ const out=Object.values(S.taxa).filter(t=>t.parentId===pid).sort((a,b)=>RANK_ORDER.indexOf(a.rank)-RANK_ORDER.indexOf(b.rank)||(a.catalogNo??999)-(b.catalogNo??999)||a.scientificName.localeCompare(b.scientificName)); return out.length && out.every(t=>t.rank==="species") ? applyCatalogSpeciesOrder(out) : out; }
 function ancestorsOf(id){ const c=[]; let cur=S.taxa[id]; const g=new Set(); while(cur&&!g.has(cur.id)){ c.unshift(cur); g.add(cur.id); cur=cur.parentId?S.taxa[cur.parentId]:null; } return c; }
 function findBySci(n){ n=(n||"").trim().toLowerCase(); return Object.values(S.taxa).find(t=>t.scientificName.toLowerCase()===n); }
 function findLexByName(n){
@@ -1462,17 +2012,42 @@ function shuffleOnce(list, key){
   const map={}; list.forEach(t=>map[t.id]=t);
   return S._slideBags[key].order.map(id=>map[id]).filter(Boolean);
 }
-function speciesPhotos(){ return shuffleOnce(Object.values(S.taxa).filter(t=>t.rank==="species"&&t.profileImageUrl&&lifeVisible(t)&&(t.inOrnamental||isCoenobitidaeLineage(t))), "home"); }
+function speciesPhotos(){ return applyCatalogSpeciesOrder(shuffleOnce(Object.values(S.taxa).filter(t=>t.rank==="species"&&t.profileImageUrl&&lifeVisible(t)&&isOrnamentalListed(t)&&ornCatOf(t)!=="excluded"), "home")); }
 function homeSlidePhotos(){
-  const list=speciesPhotos();
-  if(!S._homeSlideIds || S._homeSlideIds.length!==list.length){
-    const ids=list.map(t=>t.id);
-    for(let i=ids.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const x=ids[i]; ids[i]=ids[j]; ids[j]=x; }
-    S._homeSlideIds=ids;
+  const data=getOrnamentalCatalogData();
+  const cats=["landcrab","hermit","largeegg","smallegg"];
+  const pools={};
+  cats.forEach(k=>{
+    pools[k]=shuffleStable((data.photoSpeciesByCategory[k]||[]).filter(t=>t&&t.profileImageUrl&&lifeVisible(t)),"home-weight-"+k,t=>t.id);
+  });
+  const signature=cats.map(k=>k+":"+pools[k].map(t=>t.id).sort().join(",")).join("|");
+  if(S._homeSlideSignature!==signature || !Array.isArray(S._homeSlideIds)){
+    // 육지성 그룹(랜드크랩+소라게)은 합계 50%, 대형 민물·소형 수생 그룹은 각각 25%가 되도록 슬롯을 배분한다.
+    const terrestrial=cats.slice(0,2).filter(k=>pools[k].length);
+    const aquatic=cats.slice(2).filter(k=>pools[k].length);
+    const cycle=[];
+    if(terrestrial.length===2) cycle.push(...terrestrial);
+    else if(terrestrial.length===1) cycle.push(terrestrial[0],terrestrial[0]);
+    if(aquatic.length===2) cycle.push(...aquatic);
+    else if(aquatic.length===1) cycle.push(aquatic[0],aquatic[0]);
+    const maxPool=Math.max(0,...cycle.map(k=>pools[k].length));
+    const cursors={landcrab:0,hermit:0,largeegg:0,smallegg:0};
+    const out=[];
+    for(let i=0;i<Math.max(12,maxPool);i++){
+      cycle.forEach(cat=>{
+        const pool=pools[cat];
+        if(!pool||!pool.length)return;
+        out.push(pool[cursors[cat]%pool.length].id);
+        cursors[cat]++;
+      });
+    }
+    S._homeSlideIds=out;
+    S._homeSlideSignature=signature;
     S.slide=0;
   }
-  return S._homeSlideIds.map(id=>S.taxa[id]).filter(t=>t&&t.profileImageUrl&&t.inOrnamental);
+  return S._homeSlideIds.map(id=>S.taxa[id]).filter(t=>t&&t.profileImageUrl&&lifeVisible(t)&&isOrnamentalListed(t)&&ornCatOf(t)!=="excluded");
 }
+
 function repImg(sf){ const q=[sf.id], seen=new Set(); while(q.length){ const id=q.shift(); if(seen.has(id)) continue; seen.add(id); const t=S.taxa[id]; if(t?.rank==="species"&&t.profileImageUrl) return t.profileImageUrl; childrenOf(id).forEach(c=>q.push(c.id)); } return ""; }
 
 
@@ -1601,10 +2176,45 @@ function serializeDescBlocks(blocks){
   }).join("\n");
 }
 
+function parseYouTubeVideoId(value){
+  const raw=String(value||"").trim();
+  if(!raw) return null;
+  const direct=raw.match(/^([A-Za-z0-9_-]{11})(?:[?#].*)?$/);
+  if(direct) return direct[1];
+  try{
+    const normalized=/^https?:\/\//i.test(raw)?raw:"https://"+raw;
+    const u=new URL(normalized);
+    const host=u.hostname.toLowerCase().replace(/^www\./,"");
+    let id="";
+    if(host==="youtu.be") id=u.pathname.split("/").filter(Boolean)[0]||"";
+    else if(host==="youtube.com" || host.endsWith(".youtube.com")){
+      id=u.searchParams.get("v")||((u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)/)||[])[1]||"");
+    }
+    return /^[A-Za-z0-9_-]{11}$/.test(id)?id:null;
+  }catch(e){ return null; }
+}
+function youtubeIframeHTML(value, inlineMode){
+  const id=parseYouTubeVideoId(value);
+  if(!id) return '<span class="muted">유튜브 동영상 주소를 확인할 수 없습니다.</span>';
+  const params=new URLSearchParams({rel:"0", playsinline:"1"});
+  try{
+    if(location && (location.protocol==="https:" || location.protocol==="http:")){
+      params.set("origin", location.origin);
+    }
+  }catch(e){}
+  const src="https://www.youtube.com/embed/"+id+"?"+params.toString();
+  const iframe=`<iframe src="${src}" title="YouTube 동영상" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+  return inlineMode
+    ? `<span class="wiki-youtube-inline">${iframe}</span>`
+    : `<div class="wiki-youtube-embed">${iframe}</div>`;
+}
+
 function renderWiki(src, bodyImages){
   const lines=(src||"").replace(/\r\n/g,"\n").split("\n"); const blocks=[]; let i=0;
   while(i<lines.length){
     const line=lines[i];
+    const youtubeM=line.match(/^\s*\[\[youtube\(([^)]*)\)\]\]\s*$/i);
+    if(youtubeM){ blocks.push(youtubeIframeHTML(youtubeM[1],false)); i++; continue; }
     const fileM=line.match(/^\[\[파일:(\d+)((?:\|[^\]]*)*)\]\]\s*$/);
     if(fileM){
       const idx=+fileM[1];
@@ -1626,11 +2236,13 @@ function renderWiki(src, bodyImages){
       }
       i++; continue;
     }
-    if(/^={2,6}\s*.+\s*={2,6}\s*$/.test(line)){ const m=line.match(/^(={2,6})\s*(.+?)\s*\1\s*$/); if(m){ const lv=Math.min(m[1].length,3); blocks.push(`<h${lv}>${inline(m[2])}</h${lv}>`); i++; continue; } }
+    const docInclude=parseDocIncludeLine(line);
+    if(docInclude){ blocks.push(docIncludeSlotHTML(docInclude)); i++; continue; }
+    if(/^={2,6}\s*.+\s*={2,6}\s*$/.test(line)){ const m=line.match(/^\s*(={2,6})\s*(.+?)\s*\1\s*$/); if(m){ const lv=Math.min(m[1].length,3); blocks.push(`<h${lv}>${inline(m[2])}</h${lv}>`); i++; continue; } }
     if(/^----+\s*$/.test(line)){ blocks.push("<hr/>"); i++; continue; }
     if(/^\*\s+/.test(line)){ const items=[]; while(i<lines.length&&/^\*\s+/.test(lines[i])){ items.push(`<li>${inline(lines[i].replace(/^\*\s+/,""))}</li>`); i++; } blocks.push(`<ul>${items.join("")}</ul>`); continue; }
     if(line.trim()===""){ i++; continue; }
-    const paras=[line]; i++; while(i<lines.length&&lines[i].trim()!==""&&!/^(={2,6}|----+|\*\s|\[\[파일:)/.test(lines[i])){ paras.push(lines[i]); i++; }
+    const paras=[line]; i++; while(i<lines.length&&lines[i].trim()!==""&&!/^(={2,6}|----+|\*\s|\[\[파일:|\[\[youtube\()/i.test(lines[i])){ paras.push(lines[i]); i++; }
     blocks.push(`<p>${inline(paras.join("\n"))}</p>`);
   }
   return blocks.join("")||"<p class=\"muted\">본문 없음</p>";
@@ -1641,13 +2253,235 @@ function parseWikiSections(src){
   const flush=()=>{ if(cur.lines.length||cur.title!==null) sections.push({...cur, lines:[...cur.lines]}); };
   for(let i=0;i<lines.length;i++){
     const line=lines[i];
-    const m=line.match(/^(={2,6})\s*(.+?)\s*\1\s*$/);
+    const m=line.match(/^\s*(={2,6})\s*(.+?)\s*\1\s*$/);
     if(m){ flush(); cur={title:m[2],level:Math.min(m[1].length,3),start:i,lines:[]}; }
     else cur.lines.push(line);
   }
   flush();
   return sections;
 }
+function parseDocIncludeTitle(title){
+  const m=String(title||"").trim().match(/^\[\[\s*([^>\]]+?)\s*>\s*([^\]]+?)\s*\]\]$/);
+  if(!m) return null;
+  const scientificName=m[1].replace(/\s+/g," ").trim();
+  const sectionName=m[2].replace(/\s+/g," ").trim();
+  return scientificName && sectionName ? {scientificName,sectionName} : null;
+}
+function parseDocIncludeLine(line){
+  const m=String(line||"").match(/^\s*(={2,6})\s*\[\[\s*([^>\]]+?)\s*>\s*([^\]]+?)\s*\]\]\s*\1\s*$/);
+  if(!m) return null;
+  const scientificName=m[2].replace(/\s+/g," ").trim();
+  const sectionName=m[3].replace(/\s+/g," ").trim();
+  return scientificName && sectionName ? {scientificName,sectionName} : null;
+}
+function docIncludeSlotHTML(ref){
+  return `<div class="doc-include-slot" data-doc-include="${esc(ref.scientificName)}" data-doc-section="${esc(ref.sectionName)}"><span class="muted">참조 문단을 불러오는 중…</span></div>`;
+}
+function normalizeDocHeading(s){
+  return String(s||"").replace(/\s+/g," ").trim().toLocaleLowerCase();
+}
+function extractDocIncludeSection(src, wantedTitle){
+  const lines=String(src||"").replace(/\r\n/g,"\n").split("\n");
+  const wanted=normalizeDocHeading(wantedTitle);
+  let start=-1, targetLevel=2;
+  for(let i=0;i<lines.length;i++){
+    const m=lines[i].match(/^\s*(={2,6})\s*(.+?)\s*\1\s*$/);
+    if(m && normalizeDocHeading(m[2])===wanted){ start=i; targetLevel=m[1].length; break; }
+  }
+  if(start<0) return null;
+  let end=lines.length;
+  for(let i=start+1;i<lines.length;i++){
+    const m=lines[i].match(/^\s*(={2,6})\s*(.+?)\s*\1\s*$/);
+    if(m && m[1].length<=targetLevel){ end=i; break; }
+  }
+  return lines.slice(start,end).join("\n");
+}
+async function findDocIncludeTaxon(scientificName){
+  // 문서 이름은 한국어 이름이나 별칭이 아니라 scientificName 필드에서만 찾는다.
+  const found=findExistingTaxonBySci(scientificName);
+  if(found) return found;
+  const sci=String(scientificName||"").trim();
+  if(!sci) return null;
+  const selectFull="id,rank,parent_id,scientific_name,korean_name,authority,profile_image_url,profile_image_caption,profile_image_license,body_images,catalog_no,is_extinct,is_fossil,in_ornamental";
+  const selectOld="id,rank,parent_id,scientific_name,korean_name,authority,profile_image_url,profile_image_caption,body_images,catalog_no";
+  let res=await sb.from("taxa").select(selectFull).eq("scientific_name",sci).limit(1).maybeSingle();
+  if(res.error && /column/i.test(res.error.message||"")){
+    res=await sb.from("taxa").select(selectOld).eq("scientific_name",sci).limit(1).maybeSingle();
+  }
+  if(res.error || !res.data) return null;
+  const taxon=rowToTaxon(res.data);
+  taxon._bodyLoaded=false;
+  S.taxa={...S.taxa,[taxon.id]:taxon};
+  return taxon;
+}
+function bindWikiLinks(container){
+  if(!container) return;
+  container.querySelectorAll("a.wiki-link[data-id]").forEach(a=>{
+    if(a.dataset.docIncludeLinkBound==="1") return;
+    a.dataset.docIncludeLinkBound="1";
+    a.addEventListener("click",e=>{ e.preventDefault();
+      const id=a.getAttribute("data-id");
+      if(a.getAttribute("data-kind")==="lex"){ S.segment="lexicon"; S.view=null; S.lexId=id; S.lexEdit=null; }
+      else { S.segment="taxonomy"; S.view={kind:"taxon",id}; }
+      render();
+    });
+  });
+}
+async function expandDocIncludes(container, ancestry=[], depth=0){
+  if(!container || depth>12) return;
+  const slots=[...container.querySelectorAll('.doc-include-slot:not([data-expanded="1"])')];
+  for(const slot of slots){
+    slot.dataset.expanded="1";
+    const scientificName=slot.getAttribute("data-doc-include")||"";
+    const sectionName=slot.getAttribute("data-doc-section")||"";
+    try{
+      if(depth>=12){ slot.classList.add("doc-include-error"); slot.textContent="문단 참조가 너무 깊어 중단했다."; continue; }
+      const target=await findDocIncludeTaxon(scientificName);
+      if(!target){ slot.classList.add("doc-include-error"); slot.textContent=`학명에 해당하는 문서를 찾지 못했다: ${scientificName}`; continue; }
+      if(ancestry.includes(target.id)){ slot.classList.add("doc-include-error"); slot.textContent=`순환 참조를 감지했다: ${scientificName} > ${sectionName}`; continue; }
+      const full=await ensureTaxonBody(target.id);
+      const source=extractDocIncludeSection(full?.description||"",sectionName);
+      if(source===null){ slot.classList.add("doc-include-error"); slot.textContent=`문단을 찾지 못했다: ${scientificName} > ${sectionName}`; continue; }
+      const included=renderIncludedDocSections(source,full?.bodyImages||[]);
+      slot.replaceWith(included);
+      bindWikiLinks(included);
+      await expandDocIncludes(included,[...ancestry,target.id],depth+1);
+    }catch(e){
+      console.warn("문서 문단 참조 실패",scientificName,sectionName,e);
+      slot.classList.add("doc-include-error");
+      slot.textContent=`문단을 불러오지 못했다: ${scientificName} > ${sectionName}`;
+    }
+  }
+}
+
+function parseDocIncludeLineDetails(line){
+  const m=String(line||"").match(/^(\s*)(={2,6})(\s*)\[\[\s*([^>\]]+?)\s*>\s*([^\]]+?)\s*\]\](\s*)\2(\s*)$/);
+  if(!m) return null;
+  return {indent:m[1],eq:m[2],scientificName:m[4].replace(/\s+/g," ").trim(),sectionName:m[5].replace(/\s+/g," ").trim(),level:m[2].length};
+}
+function docSectionBodySignature(sec){
+  return (sec?.lines||[]).map(x=>String(x).replace(/\s+/g," ").trim()).filter(Boolean).join("\n");
+}
+function getDocIncludeSectionChanges(oldDescription,newDescription){
+  const oldSections=parseWikiSections(oldDescription||"").filter(s=>s.title && !parseDocIncludeTitle(s.title));
+  const newSections=parseWikiSections(newDescription||"").filter(s=>s.title && !parseDocIncludeTitle(s.title));
+  const newTitles=new Set(newSections.map(s=>normalizeDocHeading(s.title)));
+  const oldTitles=new Set(oldSections.map(s=>normalizeDocHeading(s.title)));
+  const oldOnly=oldSections.filter(s=>!newTitles.has(normalizeDocHeading(s.title)));
+  const newOnly=newSections.filter(s=>!oldTitles.has(normalizeDocHeading(s.title)));
+  const renames=new Map();
+  const usedNew=new Set();
+  // 먼저 본문이 그대로인 항목을 찾아 제목 변경을 판별한다.
+  for(const oldSec of oldOnly){
+    const sig=docSectionBodySignature(oldSec);
+    if(!sig) continue;
+    const candidates=newOnly.filter(n=>!usedNew.has(n) && docSectionBodySignature(n)===sig);
+    if(candidates.length===1){ renames.set(normalizeDocHeading(oldSec.title),candidates[0].title); usedNew.add(candidates[0]); }
+  }
+  // 본문까지 동시에 편집했더라도 사라진 제목과 새 제목이 각각 하나뿐이면 이름 변경으로 본다.
+  const leftOld=oldOnly.filter(s=>!renames.has(normalizeDocHeading(s.title)));
+  const leftNew=newOnly.filter(s=>!usedNew.has(s));
+  if(leftOld.length===1 && leftNew.length===1){
+    renames.set(normalizeDocHeading(leftOld[0].title),leftNew[0].title);
+    usedNew.add(leftNew[0]);
+  }
+  const removed=new Set(oldOnly.map(s=>normalizeDocHeading(s.title)).filter(k=>!renames.has(k)));
+  return {renames,removed};
+}
+function transformDocIncludeSections(description, decide){
+  const lines=String(description||"").replace(/\r\n/g,"\n").split("\n");
+  const out=[];
+  for(let i=0;i<lines.length;i++){
+    const ref=parseDocIncludeLineDetails(lines[i]);
+    if(!ref){ out.push(lines[i]); continue; }
+    const action=decide(ref)||null;
+    if(!action){ out.push(lines[i]); continue; }
+    if(action.remove){
+      const level=ref.level;
+      // 참조 문단은 제목부터 다음 동급/상위 제목 직전까지 하나의 블록으로 제거한다.
+      for(i=i+1;i<lines.length;i++){
+        const hm=lines[i].match(/^\s*(={2,6})\s*.+?\s*\1\s*$/);
+        if(hm && hm[1].length<=level){ i--; break; }
+      }
+      continue;
+    }
+    const sci=action.scientificName!=null?action.scientificName:ref.scientificName;
+    const section=action.sectionName!=null?action.sectionName:ref.sectionName;
+    out.push(`${ref.indent}${ref.eq} [[${sci}>${section}]] ${ref.eq}`);
+  }
+  return out.join("\n");
+}
+function cleanStoredDocDescription(description){
+  return String(description||"").replace(/\[meta:extinct=1\]\s*/g,"").replace(/\[meta:fossil=0\]\s*/g,"").replace(/\[meta:fossil=1\]\s*/g,"").replace(/\[meta:ornamental=1\]\s*/g,"");
+}
+async function syncDocIncludeReferences(change){
+  if(!change) return 0;
+  const oldSci=String(change.oldScientificName||"").replace(/\s+/g," ").trim();
+  const newSci=String(change.newScientificName||"").replace(/\s+/g," ").trim();
+  const deleted=!!change.deleted;
+  if(!oldSci) return 0;
+  let sectionChanges={renames:new Map(),removed:new Set()};
+  if(!deleted && change.oldDescription!=null && change.newDescription!=null){
+    sectionChanges=getDocIncludeSectionChanges(change.oldDescription,change.newDescription);
+  }
+  const scienceChanged=deleted || oldSci!==newSci;
+  const sectionChanged=sectionChanges.renames.size>0 || sectionChanges.removed.size>0;
+  if(!scienceChanged && !sectionChanged) return 0;
+  const rows=[];
+  for(let from=0;;from+=500){
+    const {data,error}=await sb.from("taxa").select("id,scientific_name,description").order("id",{ascending:true}).range(from,from+499);
+    if(error) throw error;
+    const page=data||[]; rows.push(...page);
+    if(page.length<500) break;
+  }
+  let changedCount=0;
+  for(const row of rows){
+    if(!row || row.id===change.sourceId) continue;
+    const before=String(row.description||"");
+    const after=transformDocIncludeSections(before,ref=>{
+      const pointsToSource=normalizeDocHeading(ref.scientificName)===normalizeDocHeading(oldSci);
+      if(!pointsToSource) return null;
+      if(deleted) return {remove:true};
+      const oldSectionKey=normalizeDocHeading(ref.sectionName);
+      if(sectionChanges.removed.has(oldSectionKey)) return {remove:true};
+      return {
+        scientificName:scienceChanged?newSci:ref.scientificName,
+        sectionName:sectionChanges.renames.has(oldSectionKey)?sectionChanges.renames.get(oldSectionKey):ref.sectionName
+      };
+    });
+    if(after===before) continue;
+    const {error}=await sb.from("taxa").update({description:after}).eq("id",row.id);
+    if(error) throw error;
+    changedCount++;
+    const cached=S.taxa?.[row.id];
+    if(cached){ S.taxa={...S.taxa,[row.id]:{...cached,description:cleanStoredDocDescription(after)}}; }
+  }
+  return changedCount;
+}
+function renderIncludedDocSections(src, bodyImages){
+  const root=el(`<div class="doc-include-render"></div>`);
+  const sections=parseWikiSections(src||"");
+  sections.forEach(sec=>{
+    if(sec.title==null){
+      const pre=el(`<div class="sec-pre"></div>`);
+      pre.innerHTML=renderWiki(sec.lines.join("\n"),bodyImages);
+      root.appendChild(pre); return;
+    }
+    const nestedInclude=parseDocIncludeTitle(sec.title);
+    if(nestedInclude){ root.appendChild(el(docIncludeSlotHTML(nestedInclude))); return; }
+    const block=el(`<div class="sec-block"></div>`);
+    const level=Math.min(sec.level||2,3);
+    const head=el(`<div class="sec-head"></div>`);
+    head.appendChild(el(`<h${level}>${esc(sec.title)}</h${level}>`));
+    block.appendChild(head);
+    const body=el(`<div class="sec-body"></div>`);
+    body.innerHTML=renderWiki(sec.lines.join("\n"),bodyImages);
+    block.appendChild(body);
+    root.appendChild(block);
+  });
+  return root;
+}
+
 function sectionSource(sec){
   if(sec.title==null) return sec.lines.join("\n");
   const eq="=".repeat(sec.level||2);
@@ -1667,6 +2501,11 @@ function buildWikiDom(taxon){
   sections.forEach((sec,si)=>{
     const key=taxon.id+"::"+si;
     const folded=!!S.sectionFold[key];
+    const docInclude=sec.title==null?null:parseDocIncludeTitle(sec.title);
+    if(docInclude){
+      wrap.appendChild(el(docIncludeSlotHTML(docInclude)));
+      return;
+    }
     if(sec.title==null){
       const pre=el(`<div class="sec-pre"></div>`);
       pre.innerHTML=renderWiki(sec.lines.join("\n"), taxon.bodyImages);
@@ -1703,19 +2542,15 @@ function buildWikiDom(taxon){
     block.appendChild(body);
     wrap.appendChild(block);
   });
-  wrap.querySelectorAll("a.wiki-link[data-id]").forEach(a=>{
-    a.addEventListener("click",e=>{ e.preventDefault();
-      const id=a.getAttribute("data-id");
-      if(a.getAttribute("data-kind")==="lex"){ S.segment="lexicon"; S.view=null; S.lexId=id; S.lexEdit=null; }
-      else { S.segment="taxonomy"; S.view={kind:"taxon",id}; }
-      render(); });
-  });
+  bindWikiLinks(wrap);
+  expandDocIncludes(wrap,taxon?.id?[taxon.id]:[]).catch(e=>console.warn("문서 문단 참조",e));
   return wrap;
 }
 function inline(text){
   let s=esc(text);
   const B="'''"; s=s.split(B).map((p,i)=>i%2?('<strong>'+p+'</strong>'):p).join('');
   const I="''"; /* after bold */
+  s=s.replace(/\[\[youtube\(([^)]+)\)\]\]/gi,(_,value)=>youtubeIframeHTML(value,true));
   s=s.replace(/\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/g,(_,t,l)=>{ if(/^파일:/i.test(t)) return esc("[["+t+"]]"); const name=t.trim();
     const lex=findLexByName(name);
     const hit=lex?null:findBySci(name);
@@ -1936,7 +2771,10 @@ async function loadAll(){
     const cfg=(taxaRows||[]).find(r=>r.id==="__wiki_config__");
     if(cfg?.description){ try{ const j=JSON.parse(cfg.description); if(j.edit_password) S.guestPw=j.edit_password; }catch{} }
     await refreshSession();
+    try{ await loadCatalogFavoriteData(); }catch(e){ console.warn("편애 목록 초기화",e); }
     try{ await loadShareGuides(); await loadLexicon(); await loadStars(); }catch(e){}
+    try{ await loadOrnamentalCategoryDocs(); }catch(e){}
+    try{ await loadOrnamentalHabitats(); }catch(e){}
     S.ready=true; try{document.body.classList.add("boot-ready")}catch(e){} try{pushAppState(true);}catch(e){};
     S.loading=false;
     try{ window.__bootMsg && __bootMsg("화면 그리는 중…"); }catch(e){}
@@ -2035,6 +2873,7 @@ async function doLogin(email,password){
   _authQuiet=true;
   S.session=data.session;
   await refreshSession();
+  try{ await loadCatalogFavoriteData(); }catch(e){ console.warn("편애 상태 갱신",e); }
   toast("로그인됨");
   S.modal=null;
   try{ await loadNotifications(); }catch(e){}
@@ -2079,6 +2918,7 @@ async function doSignup(email,password,password2,nick){
       });
     }
     await refreshSession();
+    try{ await loadCatalogFavoriteData(); }catch(e){ console.warn("편애 상태 갱신",e); }
   }catch(e){ console.warn(e); }
   _authQuiet=true;
   toast("가입·로그인 완료");
@@ -2124,6 +2964,7 @@ function nextCatalogNo(rank){
 
 
 async function softDeleteTaxon(taxon){
+  await syncDocIncludeReferences({sourceId:taxon.id,oldScientificName:taxon.scientificName,deleted:true});
   const row=taxonToRow(taxon);
   const payload={
     id: taxon.id,
@@ -2254,12 +3095,11 @@ function isOrnamentalExcludedLineage(t){
 function isHymenoLineage(t){ return isOrnamentalExcludedLineage(t); }
 function isThoracoLineage(t){
   if(!t) return false;
-  if(isOrnamentalExcludedLineage(t)) return false;
   const cl=cladeOf(t);
   const cn=String((cl&&cl.scientificName)||"").toLowerCase();
   if(cn.includes("thoracotrem") || cn.includes("true freshwater") || cn.includes("freshwater crab")) return true;
   let cur=t, g=0, seen=new Set();
-  const supers=["grapsoidea","ocypodoidea","potamoidea","gecarcinucoidea","pseudothelphusoidea","trichodactyloidea"];
+  const supers=[...ORN_RULES.thoSuper,...ORN_RULES.trueFwSuper].map(x=>String(x).toLowerCase());
   while(cur && g++<24 && !seen.has(cur.id)){
     seen.add(cur.id);
     const n=String(cur.scientificName||"").replace(/^†\s*/,"").toLowerCase();
@@ -2280,8 +3120,10 @@ function isCoenobitidaeLineage(t){
 }
 function defaultOrnamentalFlag(t){
   if(isCoenobitidaeLineage(t)) return true;
-  if(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental") return true;
-  return !!(t && isThoracoLineage(t) && !isOrnamentalExcludedLineage(t));
+  if(!t) return false;
+  if(ORN_RULES.landFamilies.some(n=>_hasSci(t,n)) || ORN_RULES.landGenera.some(n=>_hasSci(t,n))) return true;
+  if(isTrueFwTaxon(t) || isThoracoLineage(t)) return true;
+  return false;
 }
 function ancestorOfRank(t, rank){
   let cur=t, g=0, seen=new Set();
@@ -2307,6 +3149,7 @@ async function toggleOrnamentalCatalog(taxon){
     if(error) throw error;
     const shown=desc.replace(/\[meta:ornamental=1\]\s*/g,"");
     S.taxa[taxon.id]={...full, ...S.taxa[taxon.id], inOrnamental:on, description:shown, _bodyLoaded:true};
+    S._ornCatalogData=null; S._ornSelectedCache=null; S._homeSlideIds=null; S._mixBags=null;
     toast(on?"관상용 게 도감에 추가됨":"관상용 게 도감에서 제외됨");
     render();
   }catch(e){ alert(e.message||e); }
@@ -2331,6 +3174,7 @@ async function saveTaxon(taxon,summary){
     throw new Error("이 계급 문서는 관리자만 수정할 수 있습니다");
   }
   if(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental"){
+    // 관상게 도감에서 새 분류군을 등록하면 자동으로 도감에 등재하는 것은 의도된 동작이다.
     if(!S.taxa[taxon.id]) taxon.inOrnamental=true;
   } else if(taxon.inOrnamental==null || isCoenobitidaeLineage(taxon)){
     if(isCoenobitidaeLineage(taxon)) taxon.inOrnamental=true;
@@ -2338,6 +3182,13 @@ async function saveTaxon(taxon,summary){
   }
   if(containsBanned(taxon.description)||containsBanned(summary)) throw new Error("금지어 포함");
   const prevKeep=S.taxa[taxon.id];
+  const docRefChange=prevKeep?{
+    sourceId:taxon.id,
+    oldScientificName:prevKeep.scientificName||"",
+    newScientificName:taxon.scientificName||"",
+    oldDescription:prevKeep.description||"",
+    newDescription:taxon.description||""
+  }:null;
   if(prevKeep && !taxon.parentId && prevKeep.parentId) taxon.parentId=prevKeep.parentId;
   let row=taxonToRow(taxon);
   let {error}=await sb.from("taxa").upsert(row);
@@ -2355,6 +3206,15 @@ async function saveTaxon(taxon,summary){
     ({error}=await sb.from("taxa").upsert(row));
   }
   if(error) throw error;
+  if(docRefChange){
+    try{
+      const refCount=await syncDocIncludeReferences(docRefChange);
+      if(refCount) toast(`문단 참조 ${refCount}개를 자동 갱신했다`);
+    }catch(e){
+      console.error("문단 참조 자동 갱신 실패",e);
+      toast("원본은 저장했지만 일부 참조 문단을 자동 갱신하지 못했다. 연결 상태와 편집 권한을 확인해 주세요.");
+    }
+  }
   const snap=JSON.stringify(taxon);
   const rev={id:`rev-${Date.now()}`,taxon_id:taxon.id,at:new Date().toISOString(),summary:summary||"수정",editor_user_id:S.session?.user?.id||null,editor_name:isLogged()?displayName():"게스트",editor_ip:auth.ip||"",snapshot:snap};
   let rerr=(await sb.from("revisions").upsert(rev)).error;
@@ -2380,7 +3240,7 @@ async function saveTaxon(taxon,summary){
   S.taxa={...S.taxa,[taxon.id]:{...taxon,_bodyLoaded:true}};
   S.revisions=[{id:rev.id,taxonId:taxon.id,at:Date.now(),summary:rev.summary,editorName:rev.editor_name,editorIp:rev.editor_ip,editorUserId:rev.editor_user_id,snapshot:snap},...S.revisions].slice(0,200);
   await loadRankings();
-  try{ playOpenRitual(); }catch(e){}
+  try{ playOpenRitual({silent:true}); }catch(e){}
   try{ ensureBgmPlaying(); }catch(e){}
 }
 function el(h){ const t=document.createElement("template"); t.innerHTML=h.trim(); return t.content.firstElementChild; }
@@ -2394,7 +3254,7 @@ function jiggleEl(node){
 
 
 /** Dreamy Win7-era glass synth SFX (Web Audio, no samples) */
-let _ac=null, _sfxReady=false, _sfxMuted=false; // 방문마다 효과음 ON
+let _ac=null, _sfxReady=false, _sfxMuted=true; // 매 방문 시 효과음 기본 OFF
 
 // --- BGM: Dreams Of River Ganga (Hanu Dixit) ---
 const BGM_URL="bgm.mp3";
@@ -2406,17 +3266,12 @@ const CHAT_ROOMS=[
   {id:"korean", label:"한국어 게 도감"},
   {id:"decapoda", label:"한국어 십각류 도감"}
 ];
-function orderedChatRooms(){
-  return [...CHAT_ROOMS.filter(r=>r.id===SITE_KIND), ...CHAT_ROOMS.filter(r=>r.id!==SITE_KIND)];
-}
-function activeChatRoom(){
-  return (S.chatRoom && CHAT_ROOMS.some(r=>r.id===S.chatRoom)) ? S.chatRoom : SITE_KIND;
-}
+function orderedChatRooms(){ return CHAT_ROOMS.filter(r=>r.id===SITE_KIND); } function activeChatRoom(){ return SITE_KIND; }
 function chatRoomLabel(id){
   return (CHAT_ROOMS.find(r=>r.id===id)||{}).label || id;
 }
-let _bgmOn=false;
-try{ _bgmOn=localStorage.getItem("orn_bgm")==="1"; }catch(e){}
+let _bgmOn=false; // 매 방문 시 기본 OFF
+try{ localStorage.setItem("orn_bgm","0"); }catch(e){}
 let _bgmAudio=null, _bgmUnlockBound=false;
 function stopBgmInternal(){
   try{
@@ -2568,7 +3423,7 @@ let _openAudio=null;
 function playOpenRitual(opts){
   opts=opts||{};
   // 사운드: 끊지 않고 자연 재생 (효과음 ON일 때)
-  if(!_sfxMuted){
+  if(!_sfxMuted && !opts.silent){
     try{
       if(!_openAudio){
         _openAudio=new Audio(OPEN_SFX_DATA);
@@ -2616,6 +3471,7 @@ function sfxArm(){
   document.addEventListener("click",e=>{
     const t=e.target.closest("button, .seg, .tree-item, .sf-card, .sp-cell, .phylo-sf, .phylo-clade, .theater-thumb, .list-btn, a.wiki-link");
     if(!t) return;
+    if(t.id==="go" || t.id==="save" || t.dataset.silentSfx==="true") return;
     if(t.classList.contains("seg")||t.classList.contains("sf-card")||t.closest(".theater-nav")) sfx("nav");
     else if(t.classList.contains("theater-thumb")) sfx("slide");
     else if(t.classList.contains("phylo-sf")||t.classList.contains("phylo-clade")) sfx("tap");
@@ -2868,7 +3724,7 @@ function render(fromSchedule){
     root.innerHTML="";
     const editOpen=typeof getEditLock==="function"?getEditLock():"off";
     const anyone=editOpen==="off"?"누구나 편집할 수 있는 ":"";
-    const intro=`${anyone}관상용 게 도감, 해당 사이트는 관상용 육지, 민물게 위주의 사이트입니다.`;
+    const intro=`${anyone}랜드크랩부터 해수·기수·담수 크랩까지, 관상게를 사진과 사육 정보, 종별 문서로 찾아보는 도감입니다.`;
     const gate=el(`<div class="enter-gate" style="min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:1.5rem;position:relative;z-index:5">
       <div class="panel" style="max-width:26rem;width:100%;text-align:center;padding:1.5rem 1.35rem">
         <div class="side-title">관상용 게 도감</div>
@@ -2960,17 +3816,17 @@ function render(fromSchedule){
   } else { const l=el(`<button type="button" class="btn btn-gold">로그인</button>`); l.onclick=()=>{S.modal={type:"auth",mode:"login"};render();}; top.appendChild(l); }
   chrome.appendChild(top);
   // top search bar
-  const tsw=el(`<div class="top-search"><div class="top-search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="topq" type="search" placeholder="학명 · 국명 검색" value="${esc(S.search||"")}" autocomplete="off"/><div class="top-search-results" id="topqr"></div></div><button type="button" class="btn btn-line" id="addSpBtn" title="종 추가" style="white-space:nowrap;font-size:.78rem;padding:0 .55rem">종 추가하기</button><button type="button" class="btn btn-line help-btn" id="helpBtn" title="사이트 안내">?</button></div>`);
+  const tsw=el(`<div class="top-search"><div class="top-search-wrap"><span class="search-icon" aria-hidden="true">⌕</span><input id="topq" type="search" placeholder="국명 또는 학명으로 게 검색" value="${esc(S.search||"")}" autocomplete="off"/><div class="top-search-results" id="topqr"></div></div><button type="button" class="btn btn-line" id="addSpBtn" title="종 추가" style="white-space:nowrap;font-size:.78rem;padding:0 .55rem">종 추가하기</button><button type="button" class="btn btn-line help-btn" id="helpBtn" title="사이트 안내">?</button></div>`);
   const helpBtn=tsw.querySelector("#helpBtn");
   if(helpBtn) helpBtn.onclick=()=>{ S.modal={type:"help"}; render(); };
   const addSpBtn=tsw.querySelector("#addSpBtn");
   if(addSpBtn) addSpBtn.onclick=()=>{ if(!isLogged()){ S.modal={type:"auth"}; render(); return; } if(isBlocked()){ toast("차단된 계정입니다"); return; } if(!canWriteDocs()){ toast(editLockLabel()||"수정이 잠겨 있습니다"); return; } S.modal={type:"addSpeciesWizard", step:"orn", stack:[]}; render(); };
   const tqi=tsw.querySelector("#topq"); const tqr=tsw.querySelector("#topqr");
   const runTop=()=>{ const q=(tqi.value||"").trim().toLowerCase(); S.search=tqi.value; tqr.innerHTML=""; if(!q){ tqr.classList.remove("open"); return; }
-    const hits=Object.values(S.taxa).filter(t=>t.inOrnamental && `${t.scientificName} ${t.koreanName}`.toLowerCase().includes(q)).slice(0,14);
+    const hits=Object.values(S.taxa).filter(t=>isOrnamentalListed(t) && `${t.scientificName} ${t.koreanName}`.toLowerCase().includes(q)).slice(0,14);
     if(!hits.length){ tqr.innerHTML=`<div class="muted" style="padding:.6rem">결과 없음</div>`; tqr.classList.add("open"); return; }
     hits.forEach(t=>{ const b=el(`<button type="button" class="list-btn"><span class="chip">${RANK_LABEL[t.rank]||t.rank}</span><em style="font-family:var(--serif)">${esc(t.scientificName)}</em><span class="muted" style="margin-left:.4rem;font-size:.8rem">${esc(t.koreanName)}</span></button>`);
-      b.onclick=()=>{S.segment="taxonomy";S.view={kind:"taxon",id:t.id};S.search="";render();}; tqr.appendChild(b); });
+      b.onclick=()=>{S.segment=ornCatOf(t)==="excluded"?"taxonomy":ornCatOf(t);S.view={kind:"taxon",id:t.id};S.search="";render();}; tqr.appendChild(b); });
     tqr.classList.add("open");
   };
   tqi.oninput=runTop; tqi.onfocus=runTop;
@@ -3004,14 +3860,14 @@ function render(fromSchedule){
 
   
   const shell=el(`<div class="shell"></div>`);
-  const side=el(`<aside class="sidebar ${S.sidebarOpen?"":"collapsed"}"><div class="sidebar-scroll"><div class="side-title">분류 체계</div></div></aside>`);
-  const edge=el(`<button type="button" class="side-edge ${S.sidebarOpen?"open":""}" title="분류 체계">${S.sidebarOpen?"⟨ 접기":"⟩ 열기"}</button>`);
+  const side=el(`<aside class="sidebar ${S.sidebarOpen?"":"collapsed"}"><div class="sidebar-scroll"><div class="side-title">분류 바로가기</div></div></aside>`);
+  const edge=el(`<button type="button" class="side-edge ${S.sidebarOpen?"open":""}" title="분류 바로가기">${S.sidebarOpen?"⟨ 접기":"⟩ 열기"}</button>`);
   edge.onclick=()=>{S.sidebarOpen=!S.sidebarOpen;render();};
 
   const si=side.querySelector(".sidebar-scroll");
   ORN_HOME.forEach(c=>{
     const b=el(`<button type="button" class="tree-item">${esc(c.label)}</button>`);
-    b.onclick=()=>{S.segment="home";S.sfCladeFilter=c.id;S.view=null;render();}; si.appendChild(b);
+    b.onclick=()=>{S.segment=c.id;S.view=null;render();}; si.appendChild(b);
     ornUnits(c.id).slice(0,16).forEach(u=>{
       const b2=el(`<button type="button" class="tree-item d1">${esc(displaySciName(u))}</button>`);
       b2.onclick=()=>{S.segment="taxonomy";S.view={kind:"taxon",id:u.id};render();}; si.appendChild(b2);
@@ -3024,7 +3880,7 @@ function render(fromSchedule){
   else { shell.classList.add("shell-solo"); }
   const main=el(`<div class="main"></div>`);
   if(isBlocked()){
-    if(!["home","taxonomy","chat"].includes(S.segment)) S.segment="taxonomy";
+    if(!["home","taxonomy","chat","landcrab","hermit","largeegg","smallegg"].includes(S.segment)) S.segment="taxonomy";
     if(S.segment==="chat") S.chatMode="friends";
   }
   if(S.view?.kind==="taxon"){
@@ -3034,8 +3890,10 @@ function render(fromSchedule){
     main.appendChild(viewTaxon(t));
   }
   else if(S.segment==="home") main.appendChild(viewHome());
+  else if(["landcrab","hermit","largeegg","smallegg"].includes(S.segment)) main.appendChild(viewCategory(S.segment));
   else if(S.segment==="taxonomy") main.appendChild(viewTaxHub());
   else if(S.segment==="guides") main.appendChild(viewGuides());
+  else if(S.segment==="observations") main.appendChild(viewObservations());
   else if(S.segment==="slides") main.appendChild(isBlocked()?el(`<div class="panel"><p>차단 중에는 이용할 수 없습니다.</p></div>`):viewSlides());
   else if(S.segment==="chat") main.appendChild(viewChat());
   else if(S.segment==="lexicon") main.appendChild(viewLexicon());
@@ -3081,7 +3939,7 @@ function render(fromSchedule){
     try{ root.innerHTML=`<div class="main" style="padding:2rem"><div class="panel"><h1 style="font-style:normal;color:#c66">화면 오류</h1><pre style="white-space:pre-wrap;font-size:.8rem">${esc(String(err&&err.stack||err))}</pre><button class="btn btn-gold" onclick="location.reload()">새로고침</button></div></div>`; }catch(e){}
   }
 
-  root.querySelectorAll("a.wiki-link[data-id]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const id=a.getAttribute("data-id");if(a.getAttribute("data-kind")==="lex"){S.segment="lexicon";S.view=null;S.lexId=id;S.lexEdit=null;}else{S.segment="taxonomy";S.view={kind:"taxon",id};}render();}));
+  root.querySelectorAll("a.wiki-link[data-id]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const id=a.getAttribute("data-id");if(a.getAttribute("data-kind")==="lex"){S.segment="lexicon";S.view=null;S.lexId=id;S.lexEdit=null;}else{const tx=S.taxa[id];S.segment=tx&&["landcrab","hermit","largeegg","smallegg"].includes(ornCatOf(tx))?ornCatOf(tx):"taxonomy";S.view={kind:"taxon",id};}render();}));
 }
 
 
@@ -3126,200 +3984,294 @@ function startSfCarousel(rail, count){
   }catch(e){ console.warn(e); }
 }
 
+function ornCategoryStarterBody(cat){
+  return "== 개요 ==\n\n== 주요 특징 ==\n\n== 서식지 및 생태 ==\n\n== 사육 시 고려사항 ==\n\n== 참고 자료 ==";
+}
+async function loadOrnamentalCategoryDocs(){
+  S.ornCategoryDocs=S.ornCategoryDocs||{};
+  try{
+    const {data,error}=await sb.from("ornamental_category_docs").select("id,title,body,updated_at,updated_by");
+    if(error) throw error;
+    const map={}; (data||[]).forEach(r=>{ if(r&&r.id) map[r.id]=r; });
+    S.ornCategoryDocs=map; S._ornCategoryDocErr=""; return true;
+  }catch(e){ S._ornCategoryDocErr=e&&e.message||String(e); console.warn("ornamental category docs",e); return false; }
+}
+async function loadOrnamentalHabitats(){
+  S.ornHabitats=S.ornHabitats||{};
+  try{
+    const {data,error}=await sb.from("ornamental_taxon_habitats").select("taxon_id,habitat");
+    if(error) throw error;
+    const map={}; (data||[]).forEach(r=>{ if(r&&r.taxon_id&&["marine","brackish","freshwater"].includes(r.habitat)) map[r.taxon_id]=r.habitat; });
+    S.ornHabitats=map; S._ornHabitatErr=""; return true;
+  }catch(e){ S._ornHabitatErr=e&&e.message||String(e); console.warn("ornamental taxon habitats",e); return false; }
+}
+async function saveOrnamentalHabitat(taxonId, habitat){
+  if(!isAdmin()) throw new Error("서식 환경 지정은 관리자만 할 수 있습니다.");
+  if(!["","marine","brackish","freshwater"].includes(habitat)) throw new Error("잘못된 서식 환경입니다.");
+  if(habitat===""){
+    const {error}=await sb.from("ornamental_taxon_habitats").delete().eq("taxon_id",taxonId);
+    if(error) throw error;
+    delete S.ornHabitats[taxonId];
+  }else{
+    const {error}=await sb.from("ornamental_taxon_habitats").upsert({taxon_id:taxonId,habitat,updated_by:S.session?.user?.id||null,updated_at:new Date().toISOString()},{onConflict:"taxon_id"});
+    if(error) throw error;
+    S.ornHabitats={...(S.ornHabitats||{}),[taxonId]:habitat};
+  }
+  S.categoryPageByCat.smallegg=10;
+}
+function openOrnCategoryDoc(cat){
+  const c=typeof cat==="string"?ORN_HOME.find(x=>x.id===cat):cat;
+  if(!c) return;
+  S.segment=c.id; S.view=null;
+  S.categorySubtab={...(S.categorySubtab||{}),[c.id]:"info"};
+  S.categoryDocEditCat=null; S.categoryDocDraft="";
+  render();
+}
+function ornSpecies(cat, photosOnly){
+  const data=getOrnamentalCatalogData();
+  const key=cat||"all";
+  if(key==="all") return data.all.filter(t=>t && t.rank==="species" && lifeVisible(t) && ornCatOf(t)!=="excluded" && (!photosOnly || !!t.profileImageUrl));
+  return (photosOnly ? data.photoSpeciesByCategory[key] : data.speciesByCategory[key]) || [];
+}
 function viewHome(){
-  const w=el(`<div></div>`);
-  if(!isLogged()) w.appendChild(el(`<div class="panel" style="margin-bottom:1rem"><strong class="gold">알림</strong><p class="muted" style="margin:.35rem 0 0">로그인해주세요.</p></div>`));
-  const photos=homeSlidePhotos(); const hero=el(`<div class="hero"></div>`);
-  if(photos.length){ const p=photos[S.slide%photos.length]; const lic=(p.profileImageLicense||"").trim();
-    hero.innerHTML=`<img src="${esc(p.profileImageUrl)}" alt=""/><div class="cap"><em>${esc(displaySciName(p))}</em><div class="muted">${esc(p.koreanName)}</div>${lic?`<div class="hero-lic">© ${esc(lic)}</div>`:""}</div>`;
-    hero.onclick=()=>{jiggleEl(hero); setTimeout(()=>{S.segment="taxonomy";S.view={kind:"taxon",id:p.id};render();},220);}; }
-  else hero.innerHTML=`<div class="empty">프로필 이미지 없음</div>`;
+  const w=el(`<div class="orn-home orn-home-rebuilt"></div>`);
+  if(!isLogged()) w.appendChild(el(`<div class="panel orn-login-note"><strong>안내</strong><p class="muted" style="margin:.3rem 0 0">로그인하면 문서 기여와 토론 참여가 가능합니다.</p></div>`));
+  const hero=el(`<section class="orn-feature" aria-label="관상게 도감 안내"><div class="orn-feature-copy"><span class="orn-eyebrow">ORNAMENTAL CRAB ATLAS</span><h1>관상게를<br/>찾고, 배우고, 기록하세요.</h1><p>랜드크랩, 소라게와 코코넛크랩, 대란형 민물크랩, 소란형 수생 크랩을 각각의 종 목록과 독립 문서로 살펴보세요.</p><div class="orn-feature-actions"><button type="button" class="btn btn-gold" data-action="land">종 목록 둘러보기</button><button type="button" class="btn btn-line" data-action="guides">사육 가이드</button></div></div><div class="orn-feature-visual"><div class="orn-feature-photo"></div><div class="orn-feature-caption"></div><div class="orn-slide-controls"><button type="button" aria-label="이전 생물">‹</button><button type="button" aria-label="다음 생물">›</button></div></div></section>`);
+  const drawHero=()=>{
+    const list=homeSlidePhotos();
+    const visual=hero.querySelector(".orn-feature-photo"), caption=hero.querySelector(".orn-feature-caption");
+    if(!visual||!caption) return;
+    if(!list.length){visual.innerHTML=`<div class="orn-feature-empty">등록된 프로필 사진이 없습니다.</div>`;caption.textContent="";return;}
+    const p=list[((S.homeSlideIndex||0)%list.length+list.length)%list.length];
+    visual.innerHTML=`<img src="${esc(p.profileImageUrl)}" alt="${esc(p.koreanName||displaySciName(p))}" loading="eager" decoding="async"/>`;
+    caption.innerHTML=`<em>${esc(displaySciName(p))}</em><span>${esc(p.koreanName||"")}</span>`;
+    visual.onclick=()=>{const cat=ornCatOf(p);S.segment=["landcrab","hermit","largeegg","smallegg"].includes(cat)?cat:"taxonomy";S.view={kind:"taxon",id:p.id};render();};
+    visual.setAttribute("role","button");visual.setAttribute("tabindex","0");
+    visual.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();visual.click();}};
+  };
+  hero.querySelector('[data-action="land"]').onclick=()=>{S.segment="landcrab";S.view=null;render();};
+  hero.querySelector('[data-action="guides"]').onclick=()=>{S.segment="guides";S.view=null;render();};
+  const controls=hero.querySelectorAll(".orn-slide-controls button");
+  controls[0].onclick=()=>{const n=homeSlidePhotos().length;S.homeSlideIndex=((S.homeSlideIndex||0)-1+n)%Math.max(1,n);drawHero();};
+  controls[1].onclick=()=>{const n=homeSlidePhotos().length;S.homeSlideIndex=((S.homeSlideIndex||0)+1)%Math.max(1,n);drawHero();};
+  drawHero();
+  try{clearInterval(S.homeSlideTimer);}catch(e){}
+  S.homeSlideTimer=setInterval(()=>{
+    if(S.segment!=="home"||S.modal||S.notifOpen||document.hidden) return;
+    const n=homeSlidePhotos().length;if(n<2)return;
+    S.homeSlideIndex=((S.homeSlideIndex||0)+1)%n;drawHero();
+  },S.homeSlideMs||5200);
   w.appendChild(hero);
-  // 홈 메인 슬라이드 자동 넘김
-  try{ clearInterval(S.homeSlideTimer); }catch(e){}
-  if(photos.length>1){
-    S.homeSlideTimer=setInterval(()=>{
-      if(S.segment!=="home" || S.modal || S.notifOpen) return;
-      const list=homeSlidePhotos();
-      if(list.length<2) return;
-      S.slide=(S.slide+1)%list.length;
-      const p=list[S.slide];
-      const heroEl=document.querySelector(".main .hero")||document.querySelector(".hero");
-      if(!heroEl||!p) return;
-      const lic=(p.profileImageLicense||"").trim();
-      heroEl.innerHTML=`<img src="${esc(p.profileImageUrl)}" alt=""/><div class="cap"><em>${esc(displaySciName(p))}</em><div class="muted">${esc(p.koreanName)}</div>${lic?`<div class="hero-lic">© ${esc(lic)}</div>`:""}</div>`;
-      heroEl.onclick=()=>{ try{jiggleEl(heroEl);}catch(e){} setTimeout(()=>{S.segment="taxonomy";S.view={kind:"taxon",id:p.id};render();},220);};
-      try{ sfx("slide"); }catch(e){}
-    }, S.slideMs||4500);
-  }
 
-  w.appendChild(el(`<div style="margin:1rem 0 .4rem;display:flex;justify-content:space-between"><div><div class="side-title">관상게 도감 분류</div><h2 class="gold-text" style="margin:0">게 종류</h2></div><span class="muted">${ORN_HOME.length}</span></div>`));
-  const filters=el(`<div class="sf-filters" role="tablist"></div>`);
-  const filterOpts=[["all","전체"], ...ORN_HOME.map(c=>[c.id,c.label])];
-  filterOpts.forEach(([id,lab])=>{
-    const on=(S.sfCladeFilter||"all")===id;
-    const b=el(`<button type="button" class="sf-filter ${on?"on":""}" title="${esc(lab)}">${esc(lab)}</button>`);
-    b.onclick=()=>{ try{sfx("tap")}catch(e){} S.sfCladeFilter=id; S.speciesPage=0; S._spOrder=null; S._scrollToSpecies=true; render(); };
-    filters.appendChild(b);
-  });
-  w.appendChild(filters);
-  const rail=el(`<div class="sf-rail"></div>`);
-  let list=[];
-  const ornF=S.sfCladeFilter||"all";
-  if(ornF==="all"){
-    list=ORN_HOME.map(c=>({id:"orn-"+c.id, rank:"orn", scientificName:c.label, koreanName:c.sub, catalogNo:null, _orn:c.id}));
-  } else {
-    list=ornUnits(ornF).map(u=>({...u, _orn:ornF}));
-  }
-  list.forEach((sf,idx)=>{
-    const img=sf.rank==="orn"?"":repImg(sf);
-    const media=img?`<img class="thumb" src="${esc(img)}" alt=""/>`:`<img class="wm" src="${ASSET_CRAB}" alt=""/>`;
-    const b=el(`<button type="button" class="sf-card"><div class="sf-body"><div class="num">${String(sf.catalogNo??idx+1).toString().padStart(2,"0")}</div><div class="sci gold-text">${esc(sf.rank==="orn"?sf.scientificName:displaySciName(sf))}</div><div class="ko">${esc(sf.koreanName||"")}</div></div><div class="sf-media${img?"":" empty"}">${media}</div></button>`);
-    b.onclick=()=>{
-      try{sfx("tap")}catch(e){}
-      if(sf.rank==="orn"){
-        const ornId="orn-"+sf._orn;
-        S.segment="lexicon"; S.view=null; S.lexId=ornId; S.lexEdit=null;
-        // 문서가 없으면 자동으로 초안 생성용 플래그
-        if(!(S.lexicon||[]).find(x=>x.id===ornId)){
-          S.lexEdit={id:ornId, isNew:true, kind:"body", title:sf.scientificName, korean_name:"", body:"", groups:[sf._orn], taxa:[]};
-        }
-        render(); return;
-      }
-      S.segment="taxonomy";S.view={kind:"taxon",id:sf.id};render();
-    };
-    rail.appendChild(b);
-  });
-  if(!list.length) rail.appendChild(el(`<div class="empty" style="padding:.5rem 0">해당 분류 단위 없음</div>`));
-  w.appendChild(rail);
-  // 상과 캐러셀: 손이 닿으면 멈춤, 4초 후 서서히 재개. 폭이 충분하면 자동 안 함.
-  requestAnimationFrame(()=>startSfCarousel(rail, list.length));
-
-
-  // 상과 필터와 연동된 하위 탭: 생물 목록 (같은 절 필터 적용)
-  const cladeF=S.sfCladeFilter||"all";
-  const photoList=speciesPhotos().filter(t=>{
-    if(cladeF==="all") return true;
-    if(cladeF==="smallegg") return ornCatOf(t)==="smallegg";
-    if(cladeF==="largeegg") return ornCatOf(t)==="largeegg";
-    if(cladeF==="landcrab") return ornCatOf(t)==="landcrab";
-    return ornCatOf(t)===cladeF;
-  });
-  const orderKey="spOrd:"+cladeF;
-  if(!S._spOrderMap) S._spOrderMap={};
-  if(!S._spOrderMap[orderKey] || S._spOrderMap[orderKey].length!==photoList.length){
-    const ids=photoList.map(x=>x.id);
-    for(let i=ids.length-1;i>0;i--){ const j=(Math.random()*(i+1))|0; const t=ids[i]; ids[i]=ids[j]; ids[j]=t; }
-    S._spOrderMap[orderKey]=ids;
-  }
-  const ordered=S._spOrderMap[orderKey].map(id=>S.taxa[id]).filter(t=>{
-    if(!(t&&t.profileImageUrl)) return false;
-    if(cladeF==="all") return true;
-    if(cladeF==="smallegg") return ornCatOf(t)==="smallegg";
-    if(cladeF==="largeegg") return ornCatOf(t)==="largeegg";
-    if(cladeF==="landcrab") return ornCatOf(t)==="landcrab";
-    return ornCatOf(t)===cladeF;
-  });
-  const per=32;
-  const pages=Math.max(1, Math.ceil((ordered.length||1)/per));
-  if(S.speciesPage>=pages) S.speciesPage=pages-1;
-  if(S.speciesPage<0) S.speciesPage=0;
-  const slice=ordered.slice(S.speciesPage*per, S.speciesPage*per+per);
-  const filterLab=cladeF==="all"?"전체":((ORN_HOME.find(c=>c.id===cladeF)||{}).label||cladeF);
-
-  const bioHead=el(`<div id="home-species" style="margin:1.15rem 0 .45rem;display:flex;justify-content:space-between;align-items:end;gap:.5rem;flex-wrap:wrap">
-    <div>
-      <div class="side-title">Catalog · 상과 하위</div>
-      <h2 class="gold-text" style="margin:0">생물 목록</h2>
-      <p class="muted" style="margin:.25rem 0 0;font-size:.78rem">상단 필터와 동일 · <b style="color:var(--gold-soft)">${esc(filterLab)}</b></p>
-    </div>
-    <span class="muted">${ordered.length}종</span>
-  </div>`);
-  w.appendChild(bioHead);
-  if(cladeF!=="landcrab" && cladeF!=="largeegg"){
-    const more=el(`<button type="button" class="btn btn-line" style="width:100%;margin:0 0 .65rem;font-size:.82rem">더 많은 해수크랩 보러가기</button>`);
-    more.onclick=()=>openKoreanAtlas();
-    w.appendChild(more);
-  }
-  const grid=el(`<div class="sp-grid"></div>`);
-  if(!slice.length) grid.appendChild(el(`<div class="empty" style="grid-column:1/-1">프로필 이미지가 있는 종이 없습니다</div>`));
-  slice.forEach(sp=>{
-    const lic=(sp.profileImageLicense||"").trim();
-    const cap=(sp.profileImageCaption||"").trim();
-    const under=lic?("© "+lic):(cap?cap:"");
-    const cell=el(`<button type="button" class="sp-cell"><div class="sp-cell-img"><img src="${esc(sp.profileImageUrl)}" alt="" loading="lazy" decoding="async"/></div><div class="sp-cell-name">${esc(displaySciName(sp))}</div>${under?`<div class="sp-cell-lic">${esc(under)}</div>`:`<div class="sp-cell-lic" style="opacity:.4">라이선스 미입력</div>`}</button>`);
-    cell.onclick=()=>{S.segment="taxonomy";S.view={kind:"taxon",id:sp.id};render();};
-    grid.appendChild(cell);
+  const head=el(`<div class="orn-section-head"><div><span class="orn-eyebrow">SPECIES CATEGORIES</span><h2>관심 있는 게 무리부터 찾아보세요.</h2><p>각 영역에서 종 목록을 검색하고, 관련 사육 가이드도 함께 확인할 수 있습니다.</p></div></div>`);
+  w.appendChild(head);
+  const grid=el(`<div class="orn-category-grid orn-category-grid-rebuilt"></div>`);
+  const descriptions={
+    landcrab:"육지 생활에 적응한 랜드크랩 종 목록입니다.",
+    hermit:"소라게와 코코넛크랩 종 목록을 따로 모았습니다.",
+    largeegg:"대란형 민물크랩 종 목록과 관련 자료입니다.",
+    smallegg:"소란형 담수·기수·해수 크랩 종 목록입니다."
+  };
+  ORN_HOME.forEach((c,i)=>{
+    const species=ornSpecies(c.id,false), photo=ornSpecies(c.id,true);
+    const img=photo[0]?.profileImageUrl||"";
+    const card=el(`<button type="button" class="orn-category-card"><div class="orn-category-image">${img?`<img src="${esc(img)}" alt="" loading="lazy"/>`:`<span aria-hidden="true">🦀</span>`}</div><div class="orn-category-info"><span class="orn-category-number">0${i+1}</span><h3>${esc(c.label)}</h3><p>${esc(descriptions[c.id])}</p><span class="orn-category-count">${species.length}종 · 사진 ${photo.length}종</span><span class="orn-category-link">종 목록 열기 <b aria-hidden="true">→</b></span></div></button>`);
+    card.onclick=()=>{S.segment=c.id;S.view=null;S.categorySearch="";render();};grid.appendChild(card);
   });
   w.appendChild(grid);
-  const pager=el(`<div class="sp-pager"></div>`);
-  const prev=el(`<button type="button" class="btn btn-line">이전</button>`);
-  prev.disabled=S.speciesPage<=0;
-  prev.onclick=()=>{ if(S.speciesPage>0){ S.speciesPage--; S._scrollToSpecies=true; render(); } };
-  const info=el(`<span class="muted">${ordered.length? (S.speciesPage+1)+" / "+pages : "0"}</span>`);
-  const next=el(`<button type="button" class="btn btn-line">다음</button>`);
-  next.disabled=S.speciesPage>=pages-1 || !ordered.length;
-  next.onclick=()=>{ if(S.speciesPage<pages-1){ S.speciesPage++; S._scrollToSpecies=true; render(); } };
-  pager.appendChild(prev); pager.appendChild(info); pager.appendChild(next);
-  w.appendChild(pager);
+  const quick=el(`<div class="orn-quick-links"><button type="button" data-seg="taxonomy"><span>⌘</span><b>분류</b><small>Thoracotremata · True freshwater crabs</small></button><button type="button" data-seg="slides"><span>▧</span><b>갤러리</b><small>등록된 생물 사진</small></button><button type="button" data-seg="chat"><span>☷</span><b>토론창</b><small>질문과 의견 나누기</small></button></div>`);
+  quick.querySelectorAll("[data-seg]").forEach(b=>b.onclick=()=>{S.segment=b.dataset.seg;S.view=null;render();});w.appendChild(quick);
   return w;
 }
-function viewTaxHub(){
-  const w=el(`<div></div>`);
-  w.appendChild(el(`<div class="panel"><div class="side-title">종류</div><h1 style="font-style:normal">종류</h1><p class="muted" style="margin:.4rem 0 0;font-size:.9rem">비해양성 게와 일부 조간대 게가 포함됩니다</p></div>`));
-  const tree=el(`<div class="phylo panel" style="margin-top:.85rem"></div>`);
-  const root=el(`<div class="phylo-root"><span class="phylo-label gold-text">관상게 도감 분류</span><span class="muted phylo-sub">랜드 · 대란형 · 소란형</span></div>`);
-  tree.appendChild(root);
-  const branch=el(`<div class="phylo-branch"></div>`);
-  ORN_HOME.forEach(c=>{
-    const node=el(`<div class="phylo-node"></div>`);
-    const head=el(`<button type="button" class="phylo-clade"><span class="phylo-dot"></span><span class="phylo-name gold-text">${esc(c.label)}</span><span class="muted">${esc(c.sub)}</span></button>`);
-    head.onclick=()=>{
-      const ornId="orn-"+c.id;
-      S.segment="lexicon"; S.view=null; S.lexId=ornId; S.lexEdit=null;
-      if(!(S.lexicon||[]).find(x=>x.id===ornId)){
-        S.lexEdit={id:ornId, isNew:true, kind:"body", title:c.label, korean_name:"", body:"", groups:[c.id], taxa:[]};
-      }
-      render();
+
+function categoryGuides(cat){
+  const data=getOrnamentalCatalogData();
+  const ids=new Set([...(data.unitsByCategory[cat]||[]),...(data.speciesByCategory[cat]||[])].map(t=>String(t.id)));
+  const guideIds=new Set((S._guideLinks||[]).filter(r=>ids.has(String(r.taxon_id))).map(r=>String(r.guide_id)));
+  let linked=(S.guides||[]).filter(g=>guideIds.has(String(g.id)));
+  if(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental") linked=linked.filter(g=>g.category==="pet-crab");
+  return sortedGuides(linked).slice(0,1);
+}
+function makeCategorySpeciesCard(sp){
+  const img=sp.profileImageUrl?`<img src="${esc(sp.profileImageUrl)}" alt="${esc(sp.koreanName||displaySciName(sp))}" loading="lazy" decoding="async"/>`:`<span class="orn-no-photo" aria-hidden="true">🦀</span>`;
+  const b=el(`<button type="button" class="orn-species-card orn-species-card-wide"><span class="orn-species-photo">${img}</span><span class="orn-species-meta"><em>${esc(displaySciName(sp))}</em><b>${esc(sp.koreanName||"국명 미등록")}</b><small>${esc(RANK_LABEL.species)}${sp.profileImageLicense?" · © "+esc(sp.profileImageLicense):""}${ornCatOf(sp)==="smallegg"?" · "+esc(ornHabitatLabel((S.ornHabitats||{})[sp.id])):""}</small></span></button>`);
+  b.onclick=()=>{S.view={kind:"taxon",id:sp.id};render();};return b;
+}
+function ornHabitatLabel(value){
+  return value==="marine"?"해수":value==="brackish"?"기수":value==="freshwater"?"민물":"미분류";
+}
+function viewOrnCategoryDoc(cat){
+  const cfg=ORN_HOME.find(c=>c.id===cat);
+  const doc=(S.ornCategoryDocs||{})[cat]||{id:cat,title:(cfg?.label||"카테고리")+" 상세 정보",body:ornCategoryStarterBody(cat)};
+  const panel=el(`<section class="panel orn-category-document"></section>`);
+  const head=el(`<div class="orn-category-document-head"><div><span class="orn-eyebrow">CATEGORY NOTES</span><h2>${esc(doc.title||cfg?.label||"상세 정보")}</h2><p class="muted">이 문서는 관상용 게 도감 전용으로 저장됩니다.</p></div></div>`);
+  panel.appendChild(head);
+  if(S.categoryDocEditCat===cat){
+    const titleField=el(`<label class="field"><span>문서 제목</span><input id="ornCatDocTitle" value="${esc(S.categoryDocDraftTitle||doc.title||cfg?.label||"")}"/></label>`);
+    const body=el(`<label class="field"><span>문서 본문</span><textarea id="ornCatDocBody" rows="18" style="width:100%;min-height:300px">${esc(S.categoryDocDraft||doc.body||ornCategoryStarterBody(cat))}</textarea></label>`);
+    const note=el(`<p class="muted" style="font-size:.78rem">위키 문법과 문서 내부 학명 링크를 사용할 수 있습니다. 이 문서들은 일반 용어사전(glossary_entries)에 저장하지 않습니다.</p>`);
+    const actions=el(`<div class="orn-doc-actions"></div>`);
+    const save=el(`<button type="button" class="btn btn-gold">저장</button>`);
+    const cancel=el(`<button type="button" class="btn btn-line">취소</button>`);
+    save.onclick=async()=>{
+      if(!isLogged()){ toast("로그인 후 문서를 수정할 수 있습니다."); return; }
+      if(!canWriteDocs()){ toast(editLockLabel()||"수정 권한이 없습니다."); return; }
+      const docTitle=(titleField.querySelector("input").value||"").trim()||cfg.label+" 상세 정보";
+      const bodyText=body.querySelector("textarea").value||"";
+      try{
+        await assertCanEdit();
+        const row={id:cat,title:docTitle,body:bodyText,updated_at:new Date().toISOString(),updated_by:S.session.user.id};
+        const {error}=await sb.from("ornamental_category_docs").upsert(row,{onConflict:"id"});
+        if(error) throw error;
+        S.ornCategoryDocs={...(S.ornCategoryDocs||{}),[cat]:row};
+        S.categoryDocEditCat=null; S.categoryDocDraft=""; S.categoryDocDraftTitle="";
+        toast("카테고리 문서를 저장했습니다."); render();
+      }catch(e){ alert(e.message||e); }
     };
-    node.appendChild(head);
-    const kids=ornUnits(c.id);
-    const list=el(`<div class="phylo-sf-list"></div>`);
-    if(!kids.length) list.appendChild(el(`<div class="muted" style="font-size:.8rem;padding:.25rem .5rem">아직 등록된 단위 없음</div>`));
-    kids.forEach((sf,i)=>{
-      const indent = sf.rank==="species" || (c.id==="large" && sf.rank==="family") ? "padding-left:1.1rem;" : "";
-      const row=el(`<button type="button" class="phylo-sf" style="${indent}"><span class="phylo-rail"></span><span class="phylo-idx">${String(i+1).padStart(2,"0")}</span><span class="phylo-sf-sci">${esc(displaySciName(sf))}</span><span class="muted phylo-sf-ko">${esc((RANK_LABEL[sf.rank]||sf.rank)+" · "+(sf.koreanName||""))}</span></button>`);
-      row.onclick=()=>{S.view={kind:"taxon",id:sf.id};render();};
-      list.appendChild(row);
-    });
-    if(c.id==="small"){
-      const seen=new Set(kids.map(x=>x.id));
-      const extras=Object.values(S.taxa||{}).filter(t=>{
-        if(!t || !t.inOrnamental || seen.has(t.id)) return false;
-        if(!(t.rank==="genus" || t.rank==="family" || t.rank==="superfamily" || (t.rank==="species" && !t.parentId))) return false;
-        const hetero=typeof isMarineHeterotremata==="function" && isMarineHeterotremata(t);
-        const orphan=!t.parentId;
-        return hetero || orphan;
-      }).sort((a,b)=>_sciName(a).localeCompare(_sciName(b)));
-      if(extras.length){
-        list.appendChild(el(`<div class="muted" style="font-size:.78rem;padding:.4rem .5rem .1rem">미분류 · Heterotremata</div>`));
-        extras.forEach((sf,i)=>{
-          const row=el(`<button type="button" class="phylo-sf"><span class="phylo-rail"></span><span class="phylo-idx">${String(kids.length+i+1).padStart(2,"0")}</span><span class="phylo-sf-sci">${esc(displaySciName(sf))}</span><span class="muted phylo-sf-ko">${esc("미분류 · "+(RANK_LABEL[sf.rank]||sf.rank)+" · "+(sf.koreanName||""))}</span></button>`);
-          row.onclick=()=>{S.view={kind:"taxon",id:sf.id};render();};
-          list.appendChild(row);
-        });
-      }
-      const more=el(`<button type="button" class="btn btn-line" style="width:calc(100% - .4rem);margin:.45rem .2rem .2rem;font-size:.8rem">더 많은 해수크랩 보러가기</button>`);
-      more.onclick=()=>openKoreanAtlas();
-      list.appendChild(more);
+    cancel.onclick=()=>{S.categoryDocEditCat=null;S.categoryDocDraft="";S.categoryDocDraftTitle="";render();};
+    actions.appendChild(save); actions.appendChild(cancel);
+    panel.appendChild(titleField); panel.appendChild(body); panel.appendChild(note); panel.appendChild(actions);
+  }else{
+    const body=el(`<div class="wiki-body orn-category-document-body"></div>`);
+    const content=String(doc.body||"").trim();
+    if(content){ body.innerHTML=renderWiki(content,[]); bindWikiLinks(body); }
+    else body.appendChild(el(`<p class="muted">아직 작성된 상세 정보가 없습니다.</p>`));
+    panel.appendChild(body);
+    if(isLogged() && canWriteDocs()){
+      const edit=el(`<button type="button" class="btn btn-line" style="margin-top:1rem">${(S.ornCategoryDocs||{})[cat]?"문서 수정":"상세 정보 작성"}</button>`);
+      edit.onclick=()=>{S.categoryDocDraft=doc.body||ornCategoryStarterBody(cat);S.categoryDocDraftTitle=doc.title||cfg.label+" 상세 정보";S.categoryDocEditCat=cat;render();};
+      panel.appendChild(edit);
     }
-    node.appendChild(list);
-    branch.appendChild(node);
+    if(S._ornCategoryDocErr){
+      panel.appendChild(el(`<p class="muted" style="font-size:.76rem;margin-top:.8rem">전용 문서 저장소를 불러오지 못했습니다. 동봉된 SQL 설치 파일을 먼저 실행해야 할 수 있습니다.</p>`));
+    }
+  }
+  return panel;
+}
+function viewCategory(cat){
+  const cfg=ORN_HOME.find(c=>c.id===cat);if(!cfg)return el(`<div class="empty">분류를 찾을 수 없습니다.</div>`);
+  const species=ornSpecies(cat,false).slice().sort((a,b)=>String(a.scientificName||"").localeCompare(String(b.scientificName||"")));
+  const photos=species.filter(t=>t.profileImageUrl);
+  const w=el(`<div class="orn-category-page"></div>`);
+  const index=ORN_HOME.findIndex(c=>c.id===cat)+1;
+  const header=el(`<section class="orn-category-intro"><span class="orn-eyebrow">SPECIES CATEGORY 0${index}</span><h1>${esc(cfg.label)}</h1><p>${esc(cfg.sub)}</p><div class="orn-category-stats"><span><b>${species.length}</b>종 문서</span><span><b>${photos.length}</b>종 사진</span></div></section>`);
+  w.appendChild(header);
+  const tabs=el(`<div class="orn-category-subtabs" role="tablist"></div>`);
+  const selected=(S.categorySubtab&&S.categorySubtab[cat])||"species";
+  [{id:"species",label:"종 목록"},{id:"info",label:"상세 정보"}].forEach(t=>{
+    const b=el(`<button type="button" role="tab" aria-selected="${selected===t.id}" class="btn ${selected===t.id?"btn-gold on":"btn-line"}">${t.label}</button>`);
+    b.onclick=()=>{S.categorySubtab={...(S.categorySubtab||{}),[cat]:t.id};S.categoryDocEditCat=null;render();};
+    tabs.appendChild(b);
   });
-  tree.appendChild(branch);
-  w.appendChild(tree);
+  w.appendChild(tabs);
+  if(selected==="info"){
+    w.appendChild(viewOrnCategoryDoc(cat));
+    return w;
+  }
+  const search=el(`<section class="orn-category-search"><label for="ornCategorySearch">이 분류의 종 검색</label><div class="orn-category-searchbox"><span aria-hidden="true">⌕</span><input id="ornCategorySearch" type="search" placeholder="국명 또는 학명 입력" autocomplete="off"/><button type="button" class="btn btn-line" data-clear>지우기</button></div><small class="muted">국명과 학명 모두 검색할 수 있습니다. 사진이 없는 종도 포함하며, 최초 10종부터 표시합니다.</small></section>`);
+  w.appendChild(search);
+  let habitatBar=null;
+  if(cat==="smallegg"){
+    habitatBar=el(`<div class="orn-habitat-filter" aria-label="서식 환경 필터"></div>`);
+    const options=[{id:"all",label:"전체"},{id:"marine",label:"해수"},{id:"brackish",label:"기수"},{id:"freshwater",label:"민물"}];
+    const cur=(S.categoryHabitatFilter&&S.categoryHabitatFilter[cat])||"all";
+    options.forEach(o=>{
+      const b=el(`<button type="button" class="btn ${o.id===cur?"btn-gold on":"btn-line"}">${o.label}</button>`);
+      b.onclick=()=>{S.categoryHabitatFilter={...(S.categoryHabitatFilter||{}),[cat]:o.id};S.categoryPageByCat={...(S.categoryPageByCat||{}),[cat]:10};fill(input?.value||"");habitatBar.querySelectorAll("button").forEach(x=>x.className="btn btn-line");b.className="btn btn-gold on";};
+      habitatBar.appendChild(b);
+    });
+    w.appendChild(habitatBar);
+  }
+  const results=el(`<section class="orn-category-results"><div class="orn-category-results-head"><h2>생물종 목록</h2><span class="muted" data-count>${species.length}종</span></div><div class="orn-species-grid orn-category-species-grid" data-grid></div><div class="orn-category-more-wrap"><button type="button" class="btn btn-line" data-more>더보기</button></div></section>`);
+  const grid=results.querySelector("[data-grid]");
+  const more=results.querySelector("[data-more]");
+  const input=search.querySelector("input");
+  const fill=(q="")=>{
+    const query=String(q||"").trim().toLocaleLowerCase();
+    const habitat=(S.categoryHabitatFilter&&S.categoryHabitatFilter[cat])||"all";
+    let list=species;
+    if(query) list=list.filter(t=>`${t.scientificName||""} ${t.koreanName||""}`.toLocaleLowerCase().includes(query));
+    if(cat==="smallegg" && habitat!=="all") list=list.filter(t=>(S.ornHabitats||{})[t.id]===habitat);
+    const pageSize=10;
+    const shown=Number((S.categoryPageByCat||{})[cat]||pageSize);
+    grid.innerHTML="";
+    if(!list.length){
+      grid.appendChild(el(`<div class="orn-empty">${cat==="smallegg"&&habitat!=="all"?"이 서식 환경으로 지정된 종이 없습니다.":"검색 결과가 없습니다."}</div>`));
+    }else list.slice(0,Math.max(pageSize,shown)).forEach(sp=>grid.appendChild(makeCategorySpeciesCard(sp)));
+    results.querySelector("[data-count]").textContent=`${list.length}종`;
+    more.style.display=list.length>pageSize?"inline-flex":"none";
+    more.textContent=shown>=list.length?"접기":"더보기";
+    more.disabled=list.length<=pageSize;
+  };
+  input.value=S.categorySearchByCat?.[cat]||"";
+  input.oninput=()=>{S.categorySearchByCat=S.categorySearchByCat||{};S.categorySearchByCat[cat]=input.value;S.categoryPageByCat={...(S.categoryPageByCat||{}),[cat]:10};fill(input.value);};
+  search.querySelector("[data-clear]").onclick=()=>{input.value="";S.categorySearchByCat=S.categorySearchByCat||{};S.categorySearchByCat[cat]="";S.categoryPageByCat={...(S.categoryPageByCat||{}),[cat]:10};fill();input.focus();};
+  more.onclick=()=>{
+    const current=Number((S.categoryPageByCat||{})[cat]||10);
+    const habitat=(S.categoryHabitatFilter&&S.categoryHabitatFilter[cat])||"all";
+    let list=species;
+    const q=(input.value||"").trim().toLocaleLowerCase();
+    if(q) list=list.filter(t=>`${t.scientificName||""} ${t.koreanName||""}`.toLocaleLowerCase().includes(q));
+    if(cat==="smallegg"&&habitat!=="all") list=list.filter(t=>(S.ornHabitats||{})[t.id]===habitat);
+    S.categoryPageByCat={...(S.categoryPageByCat||{}),[cat]:current>=list.length?10:current+10};
+    fill(input.value);
+  };
+  fill(input.value);
+  if(cat==="smallegg" && isAdmin()){
+    const tip=el(`<p class="muted" style="font-size:.76rem;margin:.35rem 0 0">종의 상세 문서에서 관리자만 서식 환경을 지정할 수 있습니다. 미분류 종은 환경 필터에서 제외되고 전체 목록에는 계속 표시됩니다.</p>`);
+    w.appendChild(tip);
+  }
+  if(cat==="smallegg" && S._ornHabitatErr){
+    w.appendChild(el(`<p class="muted" style="font-size:.76rem;margin:.35rem 0 0">서식 환경 저장소를 읽지 못했습니다. 동봉된 Supabase 설치 SQL을 실행한 뒤 새로고침하세요.</p>`));
+  }
+  w.appendChild(results);
+  const guideHead=el(`<div class="orn-category-guides-head"><div><span class="orn-eyebrow">RELATED GUIDES</span><h2>이 분류군 관련 가이드</h2><p>이 분류의 종이나 상위 분류군에 연결된 가이드입니다.</p></div><button type="button" class="btn btn-line">가이드 문서 열기 →</button></div>`);
+  guideHead.querySelector("button").onclick=()=>{S.segment="guides";S.guideId=null;render();};w.appendChild(guideHead);
+  const guides=categoryGuides(cat);
+  const guideGrid=el(`<div class="orn-related-guides"></div>`);
+  if(!guides.length)guideGrid.appendChild(el(`<div class="orn-empty compact">아직 이 분류군에 연결된 가이드가 없습니다.</div>`));
+  guides.forEach(g=>{
+    const thumb=guideThumb(g);
+    const b=el(`<button type="button" class="list-btn guide-card orn-related-guide">${thumb?`<img src="${esc(thumb)}" alt="" loading="lazy"/>`:`<span class="guide-thumb">📘</span>`}<span class="guide-copy"><b>${esc(g.title||"제목 없음")}</b><small>${esc(guideCatLabel(g.category))} · ${esc(guideMeta(g))}</small></span></button>`);
+    b.onclick=()=>{S.segment="guides";S.guideId=g.id;render();};guideGrid.appendChild(b);
+  });
+  w.appendChild(guideGrid);
   return w;
 }
+
+function viewTaxHub(){
+  const w=el(`<div class="orn-taxonomy orn-classification-page"></div>`);
+  w.appendChild(el(`<section class="orn-tax-intro"><span class="orn-eyebrow">CLASSIFICATION</span><h1>분류</h1><p>Thoracotremata와 True freshwater crabs의 분류를 중심으로, Anomura 계통도 별도 구역에서 열람할 수 있습니다. 관상·사육 목적의 종 목록과는 별도로 분류 체계를 살펴볼 수 있습니다.</p></section>`));
+  const all=Object.values(S.taxa||{}).filter(t=>t&&lifeVisible(t));
+  const thoraco=sortTaxa(all.filter(t=>t.rank==="superfamily"&&isThoTaxon(t)));
+  const freshwater=sortTaxa(all.filter(t=>t.rank==="superfamily"&&isTrueFwTaxon(t)));
+  const anomuraRoots=sortTaxa(all.filter(t=>t.rank==="infraorder"&&_sciName(t).toLowerCase()==="anomura"));
+  const groups=[{id:"thoracotremata",label:"Thoracotremata",desc:"Thoracotremata에 속하는 상과와 하위 분류",items:thoraco},{id:"true-freshwater",label:"True freshwater crabs",desc:"진정한 담수게 계통의 상과와 하위 분류",items:freshwater},{id:"anomura",label:"Anomura",desc:"소라게·왕게·집게류 등을 포함하는 Anomura 하목 계통",items:anomuraRoots}];
+  groups.forEach((g,idx)=>{
+    const section=el(`<section class="orn-tax-section" id="orn-class-${g.id}"><div class="orn-tax-section-head"><div><span class="orn-eyebrow">${idx===0?"THORACOTREMATA":"TRUE FRESHWATER CRABS"}</span><h2>${g.label}</h2><p>${g.desc}</p></div><span class="orn-tax-count">${g.items.length}개 상과</span></div></section>`);
+    const grid=el(`<div class="orn-tax-unit-grid"></div>`);
+    if(!g.items.length)grid.appendChild(el(`<div class="orn-empty compact">등록된 상과가 없습니다.</div>`));
+    g.items.forEach((t,i)=>grid.appendChild(makeOrnTaxUnitCard(t,i)));
+    section.appendChild(grid);
+    const fold=el(`<details class="orn-classification-extra"><summary>하위 분류 목록 펼치기</summary><div class="orn-tax-unit-grid"></div></details>`);
+    const extra=fold.querySelector(".orn-tax-unit-grid");
+    const parentIds=new Set(g.items.map(t=>String(t.id)));
+    const descendants=all.filter(t=>["superfamily","family","subfamily","genus","species"].includes(t.rank)&&g.items.some(root=>_hasSci(t,root.scientificName)));
+    descendants.sort((a,b)=>RANK_ORDER.indexOf(a.rank)-RANK_ORDER.indexOf(b.rank)||(a.catalogNo??999)-(b.catalogNo??999)||String(a.scientificName).localeCompare(String(b.scientificName)));
+    descendants.forEach((t,i)=>extra.appendChild(makeOrnTaxUnitCard(t,i)));
+    section.appendChild(fold);w.appendChild(section);
+  });
+  return w;
+}
+
+function makeOrnTaxUnitCard(t,index){
+  const image=repImg(t);
+  const rank=RANK_LABEL[t.rank]||t.rank;
+  const b=el(`<button type="button" class="orn-tax-unit"><span class="orn-tax-unit-image">${image?`<img src="${esc(image)}" alt="" loading="lazy"/>`:`<span aria-hidden="true">🦀</span>`}</span><span class="orn-tax-unit-copy"><small>${esc(rank)} · ${String(index+1).padStart(2,"0")}</small><em>${esc(displaySciName(t))}</em><b>${esc(t.koreanName||"국명 미등록")}</b><span>문서 열기 <i aria-hidden="true">→</i></span></span></button>`);
+  b.onclick=()=>{S.segment="taxonomy";S.view={kind:"taxon",id:t.id};render();};
+  return b;
+}
+
 function lineageNameHtml(t){
   if(!t) return "";
   const ko=t.koreanName?`<span class="ko">${esc(t.koreanName)}</span>`:"";
@@ -3401,7 +4353,7 @@ function descendantCatalog(root){
       stack.push(ch.id);
     });
   }
-  return out.sort((a,b)=>String(a.scientificName||"").localeCompare(String(b.scientificName||"")));
+  return applyCatalogSpeciesOrder(out.sort((a,b)=>String(a.scientificName||"").localeCompare(String(b.scientificName||""))));
 }
 function appendDescendantCatalog(panel, taxon){
   const list=descendantCatalog(taxon);
@@ -3642,10 +4594,9 @@ function visibleLexGroups(){
     // 관상게 전용 다계통 그룹 추가
     return brachy.concat([
       {id:"landcrab",label:"랜드크랩",taxon:null},
+      {id:"hermit",label:"소라게 및 코코넛 크랩",taxon:null},
       {id:"largeegg",label:"대란형 민물크랩",taxon:null},
-      {id:"smallegg",label:"소란형 민물~기수크랩",taxon:null},
-      {id:"hermit",label:"소라게",taxon:null},
-      {id:"coconut",label:"코코넛크랩",taxon:null}
+      {id:"smallegg",label:"소란형 담수·기수·해수 크랩",taxon:null}
     ]);
   }
   return all;
@@ -4230,6 +5181,37 @@ function appendRelatedLexicon(panel, taxon){
 
 function viewGuides(){
   const w=el(`<div></div>`);
+  if(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental"){
+    const petGuides=sortedGuides((S.guides||[]).filter(g=>g.category==="pet-crab"));
+    const chosen=petGuides.find(g=>g.pinned)||petGuides[0]||null;
+    if(S.guideListOpen){
+      const list=el(`<section class="panel"><div class="side-title">PET CRAB GUIDE</div><h1 style="font-style:normal;margin:.2rem 0 .6rem">가이드 목록</h1><p class="muted">관상용 게 도감의 사육 가이드입니다.</p></section>`);
+      if(!petGuides.length) list.appendChild(el(`<div class="empty">등록된 애완용 게 가이드가 없습니다.</div>`));
+      petGuides.forEach(g=>{
+        const b=el(`<button type="button" class="list-btn" style="width:100%;text-align:left"><span style="flex:1"><b>${esc(g.title)}</b><small class="muted" style="display:block;margin-top:.2rem">${esc(g.author_name||"")} · ${esc(guideMeta(g))}</small></span><span>열기 →</span></button>`);
+        b.onclick=()=>{S.guideId=g.id;S.guideListOpen=false;render();}; list.appendChild(b);
+      });
+      if(isLogged()){
+        const add=el(`<button type="button" class="btn btn-gold" style="margin-top:.7rem">애완용 게 가이드 작성</button>`);
+        add.onclick=()=>{S.guideDraft={id:guideIdNew("g"),title:"애완용 게",category:"pet-crab",body:"== 개요 ==\n",isNew:true,taxa:[]};render();}; list.appendChild(add);
+      }
+      w.appendChild(list); return w;
+    }
+    if(S.guideDraft && S.guideDraft.category==="pet-crab"){
+      w.appendChild(viewGuideEditor(S.guideDraft)); return w;
+    }
+    if(S.guideId && petGuides.some(g=>g.id===S.guideId)){
+      w.appendChild(viewGuideDetail(S.guideId)); return w;
+    }
+    if(chosen){ S.guideId=chosen.id; w.appendChild(viewGuideDetail(chosen.id)); return w; }
+    const panel=el(`<section class="panel"><div class="side-title">PET CRAB GUIDE</div><h1 style="font-style:normal">애완용 게</h1><p class="muted">애완용 게 가이드 문서가 아직 등록되지 않았습니다. 이 탭은 다른 가이드 목록을 표시하지 않고 이 문서 하나만 다룹니다.</p></section>`);
+    if(isLogged()){
+      const add=el(`<button type="button" class="btn btn-gold">애완용 게 가이드 작성</button>`);
+      add.onclick=()=>{S.guideDraft={id:guideIdNew("g"),title:"애완용 게",category:"pet-crab",body:"== 개요 ==\n",isNew:true,taxa:[]};render();};
+      panel.appendChild(add);
+    }
+    w.appendChild(panel); return w;
+  }
   if(S.guideId){ w.appendChild(viewGuideDetail(S.guideId)); return w; }
   if(S.guideDraft){ w.appendChild(viewGuideEditor(S.guideDraft)); return w; }
   w.appendChild(viewGuideList());
@@ -4382,6 +5364,11 @@ function viewGuideDetail(id){
   const w=el(`<div class="panel"></div>`);
   if(!g){ w.appendChild(el(`<p>글을 찾을 수 없습니다.</p>`)); const back=el(`<button class="btn btn-ghost" id="back">목록</button>`); back.onclick=()=>{S.guideId=null;render();}; w.appendChild(back); return w; }
   bumpGuideView(g);
+  if(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental" && g.category==="pet-crab"){
+    const back=el(`<button type="button" class="btn btn-line" style="margin-bottom:.7rem">← 가이드 목록으로 돌아가기</button>`);
+    back.onclick=()=>{S.guideId=null;S.guideDraft=null;S.guideListOpen=true;render();};
+    w.appendChild(back);
+  }
   w.appendChild(el(`<h1 style="font-style:normal;margin:.1rem 0 .45rem">${esc(g.title)}</h1>`));
   w.appendChild(el(`<div class="side-title">${esc(guideCatLabel(g.category))}${g.pinned?" · 고정":""}</div><p class="muted" style="font-size:.8rem;margin:.15rem 0 .7rem">${esc(g.author_name||"")} · ${(g.updated_at||g.created_at||"").slice(0,10)} · ${esc(guideMeta(g))}</p>`));
   const actions=el(`<div style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin-bottom:.75rem"></div>`);
@@ -4428,9 +5415,11 @@ function viewGuideDetail(id){
   });
   w.appendChild(rel);
   w.appendChild(guideCommentBox(g));
-  const back=el(`<button type="button" class="btn btn-line" style="width:100%;min-height:40px;margin-top:1rem">목록</button>`);
-  back.onclick=()=>{ S.guideId=null; render(); };
-  w.appendChild(back);
+  if(!(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental")){
+    const back=el(`<button type="button" class="btn btn-line" style="width:100%;min-height:40px;margin-top:1rem">목록</button>`);
+    back.onclick=()=>{ S.guideId=null; render(); };
+    w.appendChild(back);
+  }
   return w;
 }
 async function notifyGuideAuthor(g, text){
@@ -4551,23 +5540,250 @@ function guideCommentBox(g){
   return box;
 }
 
+
+// 관찰 기록: 네 도감이 같은 Supabase 테이블을 공유하고 taxon_id로 종 문서에 연결한다.
+let OBS_ALL = null;
+let OBS_PROMISE = null;
+let OBS_LOAD_ERROR = "";
+async function loadAllObservations(force=false){
+  if(force){ OBS_ALL=null; OBS_PROMISE=null; OBS_LOAD_ERROR=""; }
+  if(OBS_ALL) return OBS_ALL;
+  if(OBS_PROMISE) return OBS_PROMISE;
+  OBS_PROMISE=(async()=>{
+    const {data,error}=await sb.from("taxon_observations").select("id,observation_code,taxon_id,user_id,author_name,title,photo_url,media_type,content,observed_at,created_at").order("created_at",{ascending:false}).limit(500);
+    if(error) throw error;
+    OBS_ALL=Array.isArray(data)?data:[];
+    return OBS_ALL;
+  })();
+  try { return await OBS_PROMISE; }
+  catch(e){ OBS_LOAD_ERROR=e?.message||String(e); OBS_PROMISE=null; throw e; }
+}
+function observationDate(value){
+  if(!value) return "날짜 미기재";
+  const d=new Date(value);
+  if(Number.isNaN(d.getTime())) return String(value).slice(0,10);
+  return d.toLocaleDateString("ko-KR",{year:"numeric",month:"2-digit",day:"2-digit"});
+}
+function observationTaxonVisible(t){
+  if(!t || t.rank!=="species") return false;
+  if(typeof SITE_KIND==="undefined" || SITE_KIND==="decapoda") return true;
+  if(SITE_KIND==="korean") return typeof isBrachyura==="function" && isBrachyura(t);
+  if(SITE_KIND==="ornamental") return typeof isOrnamentalListed==="function" && isOrnamentalListed(t);
+  if(SITE_KIND==="crayfish") return typeof isCrayfishShown==="function" && isCrayfishShown(t);
+  return false;
+}
+function observationCard(record, withTaxon=false){
+  const card=el(`<article class="observation-card"></article>`);
+  if(record.media_type==="video"){
+    const video=el(`<video controls playsinline preload="metadata" aria-label="관찰 기록 영상"></video>`);
+    video.src=record.photo_url||""; card.appendChild(video);
+  }else{
+    const img=el(`<img loading="lazy" alt="관찰 기록 사진"/>`); img.src=record.photo_url||""; card.appendChild(img);
+  }
+  const body=el(`<div class="observation-card-body"></div>`);
+  if(withTaxon){
+    const tax=S.taxa[record.taxon_id];
+    const taxBtn=el(`<button type="button" class="btn btn-line" style="min-height:28px;padding:.2rem .45rem;font-size:.72rem;text-align:left">${esc(tax?displaySciName(tax):"종 문서")}</button>`);
+    taxBtn.onclick=()=>{ if(tax){S.segment="taxonomy";S.view={kind:"taxon",id:tax.id};render();} };
+    body.appendChild(taxBtn);
+  }
+  body.appendChild(el(`<strong class="observation-card-title">${esc(record.title||"제목 없음")}</strong>`));
+  body.appendChild(el(`<span class="observation-code">${esc(record.observation_code||"")}</span>`));
+  const detail=el(`<details class="observation-details"><summary>작성 계정 및 상세 정보</summary></details>`);
+  detail.appendChild(el(`<div style="padding:.45rem 0 .1rem;line-height:1.6">계정 · ${esc(record.author_name||"사용자")}<br>등록일 · ${esc(observationDate(record.created_at))}<br>관찰일 · ${esc(observationDate(record.observed_at))}<br>기록 코드 · ${esc(record.observation_code||"")}</div>`));
+  if(record.content) detail.appendChild(el(`<p style="white-space:pre-wrap;margin:.35rem 0 0;color:var(--ivory)">${esc(record.content)}</p>`));
+  body.appendChild(detail); card.appendChild(body); return card;
+}
+
+// 관찰 영상 자동 변환: 최대 1280px, 24fps, 최대 60초.
+// 브라우저 MediaRecorder가 지원되지 않으면 원본 업로드로 조용히 후퇴하지 않고 안내한다.
+async function compressObservationVideo(file, maxSide=1280, fps=24, maxDuration=60){
+  const sourceUrl=URL.createObjectURL(file);
+  const video=document.createElement("video");
+  video.preload="auto";
+  video.playsInline=true;
+  video.muted=false;
+  video.src=sourceUrl;
+  let sourceStream=null, canvasStream=null;
+  try{
+    await new Promise((resolve,reject)=>{
+      video.onloadedmetadata=()=>resolve();
+      video.onerror=()=>reject(new Error("영상 파일을 읽을 수 없다."));
+      video.load();
+    });
+    if(!Number.isFinite(video.duration) || video.duration<=0) throw new Error("영상 길이를 확인할 수 없다.");
+    if(video.duration>maxDuration) throw new Error("영상은 "+maxDuration+"초 이하로 등록할 수 있다.");
+    const scale=Math.min(1,maxSide/Math.max(video.videoWidth||1,video.videoHeight||1));
+    const width=Math.max(2,Math.round((video.videoWidth||1280)*scale/2)*2);
+    const height=Math.max(2,Math.round((video.videoHeight||720)*scale/2)*2);
+    const canvas=document.createElement("canvas");
+    canvas.width=width; canvas.height=height;
+    const ctx=canvas.getContext("2d",{alpha:false});
+    if(!ctx) throw new Error("영상 변환용 캔버스를 만들 수 없다.");
+    if(!window.MediaRecorder || !canvas.captureStream) throw new Error("이 브라우저에서는 영상 자동 변환을 지원하지 않는다. 최신 Chrome 또는 Edge에서 다시 시도해 주세요.");
+    const mimeCandidates=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"];
+    const mimeType=mimeCandidates.find(t=>MediaRecorder.isTypeSupported(t))||"";
+    if(!mimeType) throw new Error("지원되는 영상 변환 형식이 없다. 최신 브라우저를 사용해 주세요.");
+    canvasStream=canvas.captureStream(fps);
+    try{ sourceStream=video.captureStream?video.captureStream():(video.mozCaptureStream?video.mozCaptureStream():null); }catch(e){}
+    const audioTracks=sourceStream?sourceStream.getAudioTracks():[];
+    const outputStream=new MediaStream([...canvasStream.getVideoTracks(),...audioTracks]);
+    const chunks=[];
+    const recorder=new MediaRecorder(outputStream,{mimeType,videoBitsPerSecond:1800000,audioBitsPerSecond:96000});
+    const recorded=new Promise((resolve,reject)=>{
+      recorder.ondataavailable=e=>{ if(e.data&&e.data.size) chunks.push(e.data); };
+      recorder.onerror=()=>reject(new Error("영상 변환 중 오류가 발생했다."));
+      recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType||mimeType}));
+    });
+    let raf=0, stopped=false;
+    const draw=()=>{
+      if(stopped) return;
+      if(video.readyState>=2) ctx.drawImage(video,0,0,width,height);
+      raf=requestAnimationFrame(draw);
+    };
+    await new Promise((resolve,reject)=>{
+      video.oncanplay=()=>resolve();
+      video.onerror=()=>reject(new Error("영상 재생을 시작할 수 없다."));
+      if(video.readyState>=3) resolve();
+    });
+    recorder.start(1000);
+    draw();
+    try{ await video.play(); }catch(e){ stopped=true; cancelAnimationFrame(raf); recorder.stop(); throw new Error("영상 재생을 시작할 수 없어 자동 변환하지 못했다."); }
+    await new Promise(resolve=>{
+      video.onended=resolve;
+      video.ontimeupdate=()=>{ if(video.duration-video.currentTime<0.08) resolve(); };
+    });
+    stopped=true; cancelAnimationFrame(raf);
+    if(recorder.state!=="inactive") recorder.stop();
+    const blob=await recorded;
+    if(!blob.size) throw new Error("변환된 영상이 비어 있다.");
+    return blob;
+  } finally {
+    try{ video.pause(); }catch(e){}
+    if(sourceStream) sourceStream.getTracks().forEach(t=>t.stop());
+    if(canvasStream) canvasStream.getTracks().forEach(t=>t.stop());
+    video.removeAttribute("src"); video.load();
+    URL.revokeObjectURL(sourceUrl);
+  }
+}
+
+function observationForm(taxon, onDone){
+  const form=el(`<form class="observation-form"></form>`);
+  const title=el(`<label class="field"><span>제목</span><input type="text" maxlength="120" placeholder="관찰 기록 제목" required/></label>`);
+  const media=el(`<label class="field"><span>사진 또는 영상</span><input type="file" accept="image/*,video/mp4,video/webm,video/quicktime" required/></label>`);
+  const preview=el(`<div class="muted" style="font-size:.78rem">사진 또는 영상을 선택하면 미리보기가 표시된다.</div>`);
+  const help=el(`<div class="observation-file-help">사진: 긴 변 최대 1,000px, JPEG 품질 84%로 자동 압축 (필요하면 850px·72%). 영상: 최대 1,280px·24fps·60초로 자동 변환, 원본 파일은 최대 100MB. 변환 결과는 WebM 형식일 수 있다.</div>`);
+  const content=el(`<label class="field"><span>내용</span><textarea maxlength="10000" placeholder="관찰하거나 사육 중인 개체에 관한 내용을 기록해 주세요." required></textarea></label>`);
+  const observed=el(`<label class="field"><span>관찰 날짜 (선택)</span><input type="date"/></label>`);
+  const submit=el(`<button type="submit" class="btn btn-gold">관찰 기록 등록</button>`);
+  let selectedFile=null, previewUrl="";
+  media.querySelector("input").addEventListener("change",()=>{
+    selectedFile=media.querySelector("input").files?.[0]||null;
+    if(previewUrl) URL.revokeObjectURL(previewUrl);
+    preview.replaceChildren();
+    if(!selectedFile){ preview.textContent="사진 또는 영상을 선택하면 미리보기가 표시된다."; return; }
+    const isVideo=selectedFile.type.startsWith("video/");
+    const allowed=isVideo || selectedFile.type.startsWith("image/");
+    if(!allowed){ selectedFile=null; media.querySelector("input").value=""; preview.textContent="지원하는 사진 또는 영상 파일을 선택해 주세요."; return; }
+    if(isVideo && selectedFile.size>100*1024*1024){ selectedFile=null; media.querySelector("input").value=""; preview.textContent="원본 영상은 100MB 이하 파일만 등록할 수 있다."; return; }
+    previewUrl=URL.createObjectURL(selectedFile);
+    if(isVideo){ const v=el(`<video class="observation-media-preview" controls playsinline preload="metadata"></video>`); v.src=previewUrl; preview.appendChild(v); }
+    else { const im=el(`<img class="observation-media-preview" alt="선택한 사진 미리보기"/>`); im.src=previewUrl; preview.appendChild(im); }
+  });
+  form.addEventListener("submit",async ev=>{
+    ev.preventDefault();
+    if(!isLogged()){ alert("관찰 기록을 등록하려면 로그인해야 한다."); return; }
+    if(!selectedFile){ alert("사진 또는 영상을 선택해 주세요."); return; }
+    const heading=title.querySelector("input").value.trim();
+    const body=content.querySelector("textarea").value.trim();
+    if(!heading||!body){ alert("제목과 내용을 모두 입력해 주세요."); return; }
+    submit.disabled=true; submit.textContent="미디어 변환 및 등록 중…";
+    try{
+      const isVideo=selectedFile.type.startsWith("video/");
+      let mediaUrl;
+      if(isVideo){
+        const converted=await compressObservationVideo(selectedFile,1280,24,60);
+        const path="observations/"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,10)+".webm";
+        const {error:uploadError}=await sb.storage.from(STORAGE_BUCKET).upload(path,converted,{contentType:converted.type||"video/webm",upsert:false,cacheControl:"31536000"});
+        if(uploadError) throw uploadError;
+        const {data:urlData}=sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+        if(!urlData?.publicUrl) throw new Error("영상 URL 생성 실패");
+        mediaUrl=urlData.publicUrl;
+      }else{
+        let data=await compressImageFile(selectedFile,1000,.84);
+        if(data.length>1100000) data=await compressImageFile(selectedFile,850,.72);
+        mediaUrl=await uploadDataUrlToStorage(data,"observations");
+      }
+      const payload={taxon_id:taxon.id,user_id:S.session.user.id,author_name:String(displayName()).slice(0,80),title:heading,photo_url:mediaUrl,media_type:isVideo?"video":"image",content:body,observed_at:observed.querySelector("input").value||null};
+      const {error}=await sb.from("taxon_observations").insert(payload);
+      if(error) throw error;
+      await loadAllObservations(true);
+      toast("관찰 기록을 등록했다.");
+      if(typeof onDone==="function") onDone();
+      render();
+    }catch(e){ console.error("observation submit",e); alert("관찰 기록을 등록하지 못했다. 영상은 60초 이하이며 자동 변환을 지원하는 브라우저가 필요하다.\\n"+(e?.message||e)); }
+    finally{ submit.disabled=false; submit.textContent="관찰 기록 등록"; }
+  });
+  form.append(title,media,preview,help,content,observed,submit);
+  return form;
+}
+
+function viewTaxonObservations(taxon){
+  const section=el(`<section class="observation-section"></section>`);
+  const head=el(`<div class="observation-head"><div><div class="side-title">개인 관찰 기록 혹은 사육 중인 개체</div><div class="muted" style="font-size:.78rem">이 종에 관한 직접 관찰과 사육 기록</div></div></div>`);
+  const formHost=el(`<div></div>`);
+  let formOpen=false;
+  const list=el(`<div class="observation-grid"></div>`);
+  const add=el(`<button type="button" class="observation-add-card"><span style="font-size:2rem;line-height:1">＋</span><strong>눌러서 사진·영상 추가하기</strong><small>새 관찰 기록 작성</small></button>`);
+  add.onclick=()=>{
+    if(!isLogged()){ alert("관찰 기록을 등록하려면 로그인해야 한다."); return; }
+    formOpen=!formOpen; formHost.replaceChildren();
+    if(formOpen) formHost.appendChild(observationForm(taxon));
+    add.innerHTML=formOpen?'<span style="font-size:1.5rem">×</span><strong>작성 취소</strong>':'<span style="font-size:2rem;line-height:1">＋</span><strong>눌러서 사진·영상 추가하기</strong><small>새 관찰 기록 작성</small>';
+  };
+  list.appendChild(add);
+  section.appendChild(head); section.appendChild(formHost); section.appendChild(list);
+  if(!OBS_ALL && !OBS_LOAD_ERROR){ list.appendChild(el(`<div class="observation-empty">관찰 기록을 불러오는 중…</div>`)); loadAllObservations().then(()=>scheduleRender(20)).catch(()=>scheduleRender(20)); }
+  else if(OBS_LOAD_ERROR){ list.appendChild(el(`<div class="observation-empty">관찰 기록을 불러오지 못했다. 데이터베이스 설정을 확인해 주세요.</div>`)); }
+  else {
+    const rows=OBS_ALL.filter(r=>r.taxon_id===taxon.id);
+    rows.forEach(r=>list.appendChild(observationCard(r,false)));
+  }
+  return section;
+}
+function viewObservations(){
+  const panel=el(`<div class="panel"></div>`);
+  panel.appendChild(el(`<div class="side-title">종별 개인 관찰 기록</div><h1 style="margin:.2rem 0 .5rem">관찰</h1><p class="muted" style="margin:.2rem 0 1rem">각 종 문서에 등록된 관찰 및 사육 기록을 모아 보여준다.</p>`));
+  const list=el(`<div class="observation-grid"></div>`); panel.appendChild(list);
+  if(!OBS_ALL && !OBS_LOAD_ERROR){ list.appendChild(el(`<div class="observation-empty">관찰 기록을 불러오는 중…</div>`)); loadAllObservations().then(()=>scheduleRender(20)).catch(()=>scheduleRender(20)); return panel; }
+  if(OBS_LOAD_ERROR){ list.appendChild(el(`<div class="observation-empty">관찰 기록 테이블을 읽을 수 없다. 아래 제공된 SQL을 먼저 적용해야 한다.</div>`)); return panel; }
+  const rows=OBS_ALL.filter(r=>observationTaxonVisible(S.taxa[r.taxon_id])).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if(!rows.length) list.appendChild(el(`<div class="observation-empty">아직 이 도감에 등록된 관찰 기록이 없다.</div>`));
+  else rows.forEach(r=>list.appendChild(observationCard(r,true)));
+  return panel;
+}
+
 function viewTaxon(taxon){
   if(!taxon) return el(`<div class="empty">없음</div>`);
   if(!taxon._bodyLoaded){ ensureTaxonBody(taxon.id).then(()=>scheduleRender(20)); }
-  if(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental" && !taxon.inOrnamental && !isAdmin()){
+  if(typeof SITE_KIND!=="undefined" && SITE_KIND==="ornamental" && !isOrnamentalListed(taxon) && !isAdmin()){
     return el(`<div class="panel"><p class="muted">이 문서는 관상용 게 도감에 추가되어 있지 않습니다.</p></div>`);
   }
-  const w=el(`<div></div>`); const crumb=el(`<nav class="crumb"></nav>`);
-  const home=el(`<button type="button">Home</button>`); home.onclick=()=>{S.view=null;S.segment="home";render();}; crumb.appendChild(home);
+  const w=el(`<div></div>`);
   const trail=ancestorsOf(taxon.id);
-  trail.forEach(t=>{ crumb.appendChild(el(`<span>›</span>`)); const b=el(`<button type="button">${esc(displaySciName(t))}</button>`); b.onclick=()=>{S.view={kind:"taxon",id:t.id};render();}; crumb.appendChild(b); });
-  if(typeof SITE_KIND==="undefined" || SITE_KIND!=="ornamental") w.appendChild(crumb);
+  // 관상게 도감에서는 문서 위 계통 분류 경로 UI를 표시하지 않는다.
   const panel=el(`<div class="panel"></div>`);
   const head=el(`<div style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between"><div><div class="side-title">${RANK_LABEL[taxon.rank]}</div><h1>${esc(displaySciName(taxon))}</h1>${taxon.extinct?(isRecentExtinct(taxon)?`<div class="chip" style="margin:.25rem 0;display:inline-block">멸종·현세</div>`:`<div class="chip" style="margin:.25rem 0;display:inline-block">멸종·화석</div>`):""}<div class="muted">${esc(taxon.koreanName)}</div></div></div>`);
   const actions=el(`<div style="display:flex;flex-wrap:wrap;gap:.35rem"></div>`);
   const star=el(`<button type="button" class="btn ${isStarred(taxon.id)?"btn-gold on":"btn-line"}">${isStarred(taxon.id)?"★":"☆"}</button>`);
   star.onclick=()=>toggleStar(taxon);
   actions.appendChild(star);
+  if(isAdmin() && taxon.rank==="species"){
+    const favored=!!(S.catalogFavorites && S.catalogFavorites[taxon.id]);
+    const favorBtn=el(`<button type="button" class="btn ${favored?"btn-gold on":"btn-line"}">${favored?"편애 해제":"편애"}</button>`);
+    favorBtn.onclick=()=>toggleCatalogSpeciesFavorite(taxon);
+    actions.appendChild(favorBtn);
+  }
 
   if(canEditTaxon(taxon)){
     const edit=el(`<button type="button" class="btn btn-line">${isStructRank(taxon.rank)&&!isAdmin()?"설명 수정":"수정"}</button>`);
@@ -4620,6 +5836,7 @@ function viewTaxon(taxon){
       try{
         await softDeleteTaxon(taxon);
         delete S.taxa[taxon.id];
+        S._ornCatalogData=null; S._ornSelectedCache=null;
         toast("삭제됨 · 최근 삭제 목록에서 복구 가능");
         S.view=taxon.parentId?{kind:"taxon",id:taxon.parentId}:null;
         if(!S.view) S.segment="taxonomy";
@@ -4667,6 +5884,15 @@ function viewTaxon(taxon){
     const pencil=el(`<button type="button" class="btn btn-line profile-pencil" title="프로필 사진 수정" aria-label="프로필 사진 수정" style="margin-top:.4rem;min-height:34px;width:100%;font-size:.8rem;display:inline-flex;align-items:center;justify-content:center;gap:.35rem">✎ 프로필 사진</button>`);
     pencil.onclick=()=>{ S.modal={type:"taxonProfileImg", taxonId:taxon.id}; render(); };
     sqWrap.appendChild(pencil);
+  }
+  if(taxon.rank==="species" && ornCatOf(taxon)==="smallegg" && isAdmin()){
+    const habitatBox=el(`<div class="orn-habitat-admin"><label class="field" style="margin:.5rem 0"><span>서식 환경 분류</span><select id="ornHabitatSelect"><option value="">미분류</option><option value="marine">해수</option><option value="brackish">기수</option><option value="freshwater">민물</option></select></label><button type="button" class="btn btn-line" id="ornHabitatSave">환경 저장</button></div>`);
+    habitatBox.querySelector("select").value=(S.ornHabitats||{})[taxon.id]||"";
+    habitatBox.querySelector("#ornHabitatSave").onclick=async()=>{
+      try{ await saveOrnamentalHabitat(taxon.id,habitatBox.querySelector("select").value); toast("서식 환경을 저장했습니다."); render(); }
+      catch(e){ alert(e.message||e); }
+    };
+    sqWrap.appendChild(habitatBox);
   }
   grid.appendChild(sqWrap); grid.appendChild(buildWikiDom(taxon)); panel.appendChild(grid);
   // 종은 최하위 계급이라 하위 섹션 없음
@@ -4739,6 +5965,7 @@ function viewTaxon(taxon){
     }
   }catch(e){}
   try{ appendRelatedGuides(panel, taxon); }catch(e){}
+  if(taxon.rank==="species") { try{ panel.appendChild(viewTaxonObservations(taxon)); }catch(e){ console.warn("taxon observations",e); } }
   try{ appendRelatedLexicon(panel, taxon); }catch(e){}
   try{ appendDescendantCatalog(panel, taxon); }catch(e){}
   w.appendChild(panel); return w;
@@ -4798,7 +6025,7 @@ function viewSlides(){
   const w=el(`<div class="theater ${S.slideFs?"fs":""}"></div>`);
   // 갤러리 필터
   const gBar=el(`<div class="tabs-mini" style="margin:0 0 .55rem;flex-wrap:wrap;gap:.35rem"></div>`);
-  [["all","전체"],["landcrab","랜드크랩"],["largeegg","대란형 민물크랩"],["smallegg","소란형 해수~기수•민물 크랩"]].forEach(([id,lab])=>{
+  [["all","전체"],["landcrab","랜드크랩"],["hermit","소라게 및 코코넛 크랩"],["largeegg","대란형 민물크랩"],["smallegg","소란형 담수·기수·해수 크랩"]].forEach(([id,lab])=>{
     const on=(S.slideGallery||"all")===id;
     const b=el(`<button type="button" class="btn ${on?"btn-gold on":"btn-line"}" style="min-height:34px;font-size:.8rem">${lab}</button>`);
     b.onclick=()=>{
@@ -4863,9 +6090,9 @@ function viewSlides(){
   if(!S.slideFs){
     const media=[];
     Object.values(S.taxa||{}).forEach(t=>{
-      if(!lifeVisible(t) || !t.inOrnamental) return;
+      if(!lifeVisible(t) || !isOrnamentalListed(t) || ornCatOf(t)==="excluded") return;
       const g=S.slideGallery||"all";
-      if(g==="landcrab"||g==="largeegg"||g==="smallegg"){ if(ornCatOf(t)!==g) return; }
+      if(["landcrab","hermit","largeegg","smallegg"].includes(g)){ if(ornCatOf(t)!==g) return; }
       if(t.profileImageUrl){
         media.push({url:t.profileImageUrl, title:displaySciName(t)||"", sub:t.koreanName||"", lic:t.profileImageLicense||"", cap:t.profileImageCaption||"", id:t.id, kind:"profile"});
       }
@@ -4972,14 +6199,6 @@ function viewChat(){
 
     const panel=el(`<div class="panel chat-panel"></div>`);
     const roomNow=activeChatRoom();
-    const roomBar=el(`<div class="tabs-mini gallery-cats" style="margin:0 0 .55rem;display:flex;flex-wrap:nowrap;gap:.35rem;overflow-x:auto"></div>`);
-    orderedChatRooms().forEach(r=>{
-      const on=r.id===roomNow;
-      const b=el(`<button type="button" class="btn ${on?"btn-gold on":"btn-line"}" style="min-height:32px;font-size:.75rem;flex:0 0 auto;white-space:nowrap">${esc(r.label)}</button>`);
-      b.onclick=()=>{ if(S.chatRoom===r.id) return; S.chatRoom=r.id; renderKeepScroll(); };
-      roomBar.appendChild(b);
-    });
-    panel.appendChild(roomBar);
     panel.appendChild(el(`<div class="side-title">Discussion</div><h2 class="gold-text" style="margin:0 0 .5rem;font-size:1.2rem">${esc(chatRoomLabel(roomNow))} 토론</h2><p class="muted" style="font-size:.8rem;margin:0 0 .6rem">초기화: ${S.publicChatResetDays||7}일 간격 · 오전 5시 기준</p>`));
     if(isAdmin()){
       const opt=el(`<div style="display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem;align-items:center"><span class="muted" style="font-size:.8rem">초기화 간격</span></div>`);
@@ -5163,6 +6382,27 @@ function viewRanks(){
 
 function viewOpts(){
   const w=el(`<div class="panel"><div class="side-title">Settings</div><h1 style="font-style:normal">설정</h1></div>`);
+  // 디자인 스타일: 기존 스타일과 2020년대 플랫 스타일을 별도로 선택
+  const styleBox=el(`<div class="panel atlas-flat-settings">
+    <div class="side-title">디자인 스타일</div>
+    <div class="atlas-choice-row">
+      <button type="button" class="btn btn-line" data-atlas-mode="classic">기존 스타일</button>
+      <button type="button" class="btn btn-line" data-atlas-mode="flat">플랫 스타일</button>
+    </div>
+  </div>`);
+  const syncStyleChoices=()=>{
+    const flat=window.__atlasGetStyle && window.__atlasGetStyle()==="flat";
+    styleBox.querySelectorAll("[data-atlas-mode]").forEach(b=>{
+      const on=(b.getAttribute("data-atlas-mode")===(flat?"flat":"classic"));
+      b.classList.toggle("btn-gold",on); b.classList.toggle("btn-line",!on);
+    });
+  };
+  styleBox.querySelectorAll("[data-atlas-mode]").forEach(b=>b.onclick=()=>{
+    if(window.__atlasSetStyle) window.__atlasSetStyle(b.getAttribute("data-atlas-mode"));
+    syncStyleChoices(); render();
+  });
+  syncStyleChoices();
+  w.appendChild(styleBox);
   // 현생·화석 필터
   const lifeBox=el(`<div class="panel" style="margin-top:1rem;padding:.75rem">
     <div class="side-title">표시 범위 <span class="muted" style="font-weight:400">(이 방문만)</span></div>
@@ -5939,6 +7179,23 @@ function viewModal(){
       modal.querySelector("#c").onclick=close;
     } else {
       const lab=RANK_LABEL[rank]||rank;
+      // 새 문서 템플릿: 상과를 확인할 수 있을 때만 공통 특징 문단을 참조한다.
+      const templateSuperfamily = (()=>{
+        if(isOrphan) return null;
+        let cur=parent, guard=0;
+        while(cur && guard++<64){
+          if(cur.rank==="superfamily") return cur;
+          const pid=cur.parentId ?? cur.parent_id ?? null;
+          cur=pid!=null ? (S.taxa[pid]||null) : null;
+        }
+        return null;
+      })();
+      const templateSections=[];
+      if(templateSuperfamily && templateSuperfamily.scientificName){
+        templateSections.push(`== [[${templateSuperfamily.scientificName}>상과 공통 특징]] ==`);
+      }
+      templateSections.push("== 특징 ==","== 서식지 및 생태 ==","== 기타 ==");
+      const defaultDescription=templateSections.join("\n\n");
       modal.style.maxWidth="min(520px,96vw)";
       modal.innerHTML=`<h2 class="gold" style="font-family:var(--serif);margin-top:0">${lab} 추가</h2>
         <p class="muted" style="font-size:.85rem;margin-top:-.25rem">상위: <em>${esc((parent&&parent.scientificName)||"(미분류 · 미아)")}</em>${parent&&parent.rank?` (${esc(RANK_LABEL[parent.rank]||parent.rank)})`:""}</p>
@@ -5954,7 +7211,7 @@ function viewModal(){
           <input type="checkbox" id="nonFossil" disabled/>
           <span>화석종이 아닌가? <span class="muted" style="font-size:.75rem">(예: Geograpsus severnsi)</span></span>
         </label>
-        <label class="field"><span>설명</span><textarea id="desc" rows="5" style="width:100%;min-height:100px" placeholder="형태·분포 등. 당장 쓸 내용이 없으면 비워 두어도 됩니다."></textarea></label>
+        <label class="field"><span>설명</span><textarea id="desc" rows="8" style="width:100%;min-height:150px" placeholder="본문을 입력하세요.">${esc(defaultDescription)}</textarea></label>
         <div style="display:flex;gap:.45rem;margin-top:.75rem">
           <button type="button" class="btn btn-gold" id="save" style="flex:1">추가</button>
           <button type="button" class="btn btn-ghost" id="c">취소</button>
@@ -6072,7 +7329,7 @@ function viewModal(){
       ta.focus(); ta.setSelectionRange(pos,pos);
       refreshPrev();
     };
-    const refreshPrev=()=>{ if(!showPrev) return; prev.innerHTML=renderWiki(ta.value, bodyImgs); };
+    const refreshPrev=()=>{ if(!showPrev) return; prev.innerHTML=renderWiki(ta.value, bodyImgs); bindWikiLinks(prev); expandDocIncludes(prev,S.modal?.taxonId?[S.modal.taxonId]:[]).catch(e=>console.warn("미리보기 문단 참조",e)); };
     const copyWikiCmd=async(cmd)=>{
       try{
         await navigator.clipboard.writeText(cmd);
@@ -7502,5 +8759,117 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script>
+(function(){
+  "use strict";
+  // 모든 도감에서 공유하는 기기별 설정 저장소.
+  var prefix = "atlasStylePrefs:shared:v1:";
+  var legacyPrefix = "atlasStylePrefs:" + encodeURIComponent(document.title || location.pathname) + ":";
+  var promptShown = false;
+  var promptTimer = null;
+  function read(key, fallback){
+    try {
+      var v=localStorage.getItem(prefix+key);
+      if(v===null){
+        var legacy=localStorage.getItem(legacyPrefix+key);
+        if(legacy!==null){ v=legacy; localStorage.setItem(prefix+key,legacy); }
+      }
+      return v==null?fallback:v;
+    } catch(e){ return fallback; }
+  }
+  function write(key, value){ try { localStorage.setItem(prefix+key, value); } catch(e) {} }
+  function currentMode(){ return read("mode", "classic")==="flat" ? "flat" : "classic"; }
+  var colorSchemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function currentTheme(){ return colorSchemeQuery && colorSchemeQuery.matches ? "dark" : "light"; }
+  function paintTheme(){
+    var theme=currentTheme();
+    document.documentElement.setAttribute("data-atlas-theme",theme);
+    var meta=document.querySelector('meta[name="theme-color"]');
+    if(meta) meta.content=theme==="dark"?"#111827":"#f3f5f8";
+  }
+  function applyStyle(mode){
+    mode=mode==="flat"?"flat":"classic";
+    write("mode",mode);
+    document.documentElement.classList.toggle("atlas-flat-mode",mode==="flat");
+    if(mode==="flat") paintTheme();
+    else {
+      document.documentElement.removeAttribute("data-atlas-theme");
+      var meta=document.querySelector('meta[name="theme-color"]');
+      var original=document.documentElement.getAttribute("data-atlas-original-theme-color");
+      if(meta && original!==null) meta.content=original;
+    }
+  }
+  window.__atlasGetStyle=currentMode;
+  window.__atlasSetStyle=applyStyle;
+  if(colorSchemeQuery){
+    var onSystemThemeChange=function(){ if(currentMode()==="flat") paintTheme(); };
+    if(colorSchemeQuery.addEventListener) colorSchemeQuery.addEventListener("change",onSystemThemeChange);
+    else if(colorSchemeQuery.addListener) colorSchemeQuery.addListener(onSystemThemeChange);
+  }
+  if(currentMode()==="flat") applyStyle("flat");
+
+  function closePrompt(backdrop){ if(backdrop&&backdrop.parentNode) backdrop.parentNode.removeChild(backdrop); }
+  function rememberPromptChoice(back){
+    var check=back && back.querySelector("#atlas-flat-prompt-never");
+    if(check && check.checked) write("neverPrompt","1");
+  }
+  function showPrompt(){
+    promptTimer=null;
+    if(promptShown || currentMode()==="flat" || read("neverPrompt","0")==="1") return;
+    promptShown=true;
+    if(document.getElementById("atlas-flat-prompt")) return;
+    var back=document.createElement("div");
+    back.id="atlas-flat-prompt"; back.className="atlas-flat-prompt-backdrop";
+    back.innerHTML='<section class="atlas-flat-prompt" role="dialog" aria-modal="true" aria-labelledby="atlas-flat-prompt-title"><h2 id="atlas-flat-prompt-title">도감이 그대 스타일이 아닙니까?</h2><p>도감을 지금보다 플랫한 스타일로 바꿔드릴 수 있습니다.<br>(나중에 설정에서 재변경 가능합니다.)</p><label class="atlas-prompt-check"><input type="checkbox" id="atlas-flat-prompt-never"> 다시 보지 않기</label><div class="atlas-prompt-actions"><button type="button" class="atlas-prompt-primary" id="atlas-flat-prompt-change">바꾸기</button><button type="button" class="atlas-prompt-secondary" id="atlas-flat-prompt-no">괜찮습니다</button></div></section>';
+    document.body.appendChild(back);
+    back.addEventListener("click",function(e){
+      if(e.target===back){ rememberPromptChoice(back); closePrompt(back); }
+    });
+    back.querySelector("#atlas-flat-prompt-change").addEventListener("click",function(){
+      rememberPromptChoice(back);
+      applyStyle("flat");
+      closePrompt(back);
+    });
+    back.querySelector("#atlas-flat-prompt-no").addEventListener("click",function(){
+      rememberPromptChoice(back);
+      closePrompt(back);
+    });
+    var escClose=function(e){
+      if(e.key==="Escape"){
+        rememberPromptChoice(back);
+        closePrompt(back);
+        document.removeEventListener("keydown",escClose);
+      }
+    };
+    document.addEventListener("keydown",escClose);
+  }
+  // 안내는 도감 진입만으로 띄우지 않는다. 실제 문서(분류군·검색 결과·문서 링크)를 연 뒤 3초간 기다린다.
+  var documentClickSelector = ".sf-card, .tax-item, .tree-item, .list-btn, a.wiki-link[data-id], .media-card, .hero";
+  document.addEventListener("click",function(e){
+    var openedDoc=e.target && e.target.closest ? e.target.closest(documentClickSelector) : null;
+    if(!openedDoc || openedDoc.closest("#atlas-flat-prompt")) return;
+    if(promptShown || currentMode()==="flat" || read("neverPrompt","0")==="1") return;
+    if(promptTimer) window.clearTimeout(promptTimer);
+    promptTimer=window.setTimeout(showPrompt,3000);
+  },true);
+
+  // 같은 기기·사이트의 다른 도감 탭에서도 설정 변경을 즉시 반영한다.
+  window.addEventListener("storage",function(e){
+    if(e.key===prefix+"mode"){
+      var mode=e.newValue==="flat"?"flat":"classic";
+      document.documentElement.classList.toggle("atlas-flat-mode",mode==="flat");
+      if(mode==="flat") paintTheme();
+      else {
+        document.documentElement.removeAttribute("data-atlas-theme");
+        var meta=document.querySelector('meta[name="theme-color"]');
+        var original=document.documentElement.getAttribute("data-atlas-original-theme-color");
+        if(meta && original!==null) meta.content=original;
+      }
+    } else if(e.key===prefix+"neverPrompt" && e.newValue==="1" && promptTimer){
+      window.clearTimeout(promptTimer); promptTimer=null;
+    }
+  });
+})();
+</script>
 </body>
 </html>
