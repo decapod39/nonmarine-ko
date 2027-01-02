@@ -678,6 +678,26 @@ body.boot-ready #root{/* visible */}
 /* 개인 관찰 기록 */
 .observation-section{margin-top:1rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-card)}
 .observation-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
+.observation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:.7rem}
+.observation-add-card{width:100%;max-width:400px;aspect-ratio:1/1;min-height:0;border:1px dashed var(--gold);border-radius:12px;background:var(--bg-inset);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;padding:1rem;font:inherit}.observation-add-card small{font-size:.72rem;color:var(--muted)}.observation-add-card:hover{border-style:solid;background:color-mix(in oklab,var(--gold) 7%,var(--bg-inset))}
+.observation-card{width:100%;max-width:400px;min-width:0;align-self:start;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
+.observation-thumb{position:relative;display:block;width:100%;aspect-ratio:1/1;overflow:hidden;cursor:pointer;list-style:none;background:#090909}
+.observation-thumb::-webkit-details-marker{display:none}
+.observation-thumb>img,.observation-thumb>video{width:100%;height:100%;object-fit:cover;display:block;background:#090909}
+.observation-caption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:.12rem;padding:.65rem .65rem .55rem;color:#fff;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.48) 62%,transparent);text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.observation-caption strong{font-size:.84rem;line-height:1.3;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.observation-caption small{font-size:.66rem;line-height:1.3;opacity:.86}
+.observation-video-mark{position:absolute;top:.55rem;right:.55rem;padding:.22rem .42rem;border-radius:20px;background:rgba(0,0,0,.62);color:#fff;font-size:.68rem}
+.observation-card-body{padding:.7rem;display:flex;flex-direction:column;gap:.45rem;border-top:1px solid var(--line)}
+.observation-expanded-media{width:100%;max-height:520px;object-fit:contain;display:block;border-radius:8px;background:#090909}
+.observation-expanded-meta{font-size:.7rem;color:var(--muted);line-height:1.5}
+.observation-expanded-content{white-space:pre-wrap;margin:.1rem 0 0;color:var(--ivory);line-height:1.6;font-size:.86rem}
+.observation-file-help{font-size:.74rem;color:var(--muted);line-height:1.45}
+.observation-media-preview{max-width:100%;max-height:260px;border-radius:9px;background:#090909}
+.observation-form{display:grid;gap:.65rem;margin:.75rem 0;padding:.85rem;border:1px dashed var(--line);border-radius:12px;background:var(--bg-inset)}
+
+.observation-section{margin-top:1rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg-card)}
+.observation-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
 .observation-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.7rem}
 .observation-add-card{min-height:220px;border:1px dashed var(--gold);border-radius:12px;background:var(--bg-inset);color:var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;cursor:pointer;padding:1rem;font:inherit}.observation-add-card small{font-size:.72rem;color:var(--muted)}.observation-add-card:hover{border-style:solid;background:color-mix(in oklab,var(--gold) 7%,var(--bg-inset))}
 .observation-card{min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg-inset)}
@@ -1150,6 +1170,38 @@ html.atlas-flat-mode #root { padding-bottom:4.5rem; }
 .orn-habitat-admin{margin-top:.55rem;padding:.65rem;border:1px solid var(--line);border-radius:10px;background:var(--panel);}
 .orn-habitat-admin .field select{width:100%;min-height:36px;background:var(--bg-inset);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.35rem .5rem;}
 @media(max-width:760px){.orn-category-subtabs{position:sticky;top:var(--mobile-tabs-top,0);z-index:8;background:var(--bg);padding:.35rem 0;}.orn-category-subtabs .btn{flex:1;}}
+
+/* 관찰 기록: 미리보기 탭 시 화면 전체 상세 보기 */
+.observation-card{width:100%;max-width:400px;min-width:0;align-self:start;border:0;border-radius:10px;overflow:hidden;background:transparent}
+.observation-thumb{position:relative;display:block;width:100%;aspect-ratio:1/1;overflow:hidden;cursor:pointer;list-style:none;background:#090909;border-radius:10px}
+.observation-thumb::-webkit-details-marker{display:none}
+.observation-thumb>img,.observation-thumb>video{width:100%;height:100%;object-fit:cover;display:block;background:#090909}
+.observation-fullscreen{position:fixed;z-index:99999;inset:0;width:100%;height:100%;height:100dvh;box-sizing:border-box;background:rgba(0,0,0,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3.2rem 1rem 1rem;overflow:auto}
+.observation-fullscreen-close{position:fixed;z-index:2;top:max(.65rem,env(safe-area-inset-top));right:max(.75rem,env(safe-area-inset-right));width:2.7rem;height:2.7rem;border:1px solid rgba(255,255,255,.3);border-radius:50%;background:rgba(25,25,25,.8);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer}
+.observation-fullscreen-stage{width:100%;height:min(72dvh,calc(100dvh - 12rem));display:flex;align-items:center;justify-content:center;min-height:0}
+.observation-fullscreen-media{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;background:#090909}
+.observation-fullscreen-info{width:min(100%,760px);max-height:25dvh;overflow:auto;box-sizing:border-box;margin-top:.8rem;padding:.7rem .85rem;color:#fff;background:linear-gradient(135deg,rgba(42,42,42,.92),rgba(12,12,12,.72));border-radius:10px}
+.observation-fullscreen-title{display:block;font-size:1rem;line-height:1.4;margin-bottom:.25rem}
+.observation-fullscreen-info .observation-expanded-meta{color:rgba(255,255,255,.68)}
+.observation-fullscreen-info .observation-expanded-content{color:rgba(255,255,255,.92)}
+.observation-fullscreen-taxon{margin-top:.55rem}
+body.observation-view-open{overflow:hidden}
+@media(max-width:560px){.observation-fullscreen{padding:3.2rem .5rem .75rem}.observation-fullscreen-stage{height:min(70dvh,calc(100dvh - 11rem))}.observation-fullscreen-info{max-height:28dvh}}
+
+
+/* 관찰 기록: 정사각형 카드, 정보 패널 */
+.observation-grid .observation-add-card{aspect-ratio:1/1;height:auto;min-height:0;align-self:start;justify-self:start;box-sizing:border-box;text-align:center}
+.observation-card .observation-thumb>img,.observation-card .observation-thumb>video{aspect-ratio:1/1;height:100%;object-fit:cover}
+.observation-facts{display:grid;grid-template-columns:max-content 1fr;gap:.3rem .9rem;margin:.6rem 0;font-size:.8rem;line-height:1.5}
+.observation-facts dt{color:#aaa}.observation-facts dd{margin:0;color:#fff;overflow-wrap:anywhere}
+.observation-fullscreen-info .observation-expanded-content{color:#fff;border-top:1px solid rgba(255,255,255,.18);padding-top:.6rem}
+.observation-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.observation-actions .btn{color:#fff}
+.observation-edit{display:grid;gap:.5rem;margin-top:.6rem}
+.observation-edit input,.observation-edit textarea{width:100%;box-sizing:border-box;padding:.6rem;border-radius:8px;border:1px solid #555;background:#161616;color:#fff;font:inherit;font-size:16px}
+.observation-fullscreen-stage{flex:0 0 auto;height:55dvh!important}
+.observation-fullscreen-info{flex:0 0 auto;max-height:none!important;overflow:visible!important}
+.observation-fullscreen{justify-content:flex-start!important}
 </style>
 
 
@@ -5573,26 +5625,128 @@ function observationTaxonVisible(t){
   return false;
 }
 function observationCard(record, withTaxon=false){
-  const card=el(`<article class="observation-card"></article>`);
+  const card=el(`<div class="observation-card"></div>`);
+  const thumb=el(`<button type="button" class="observation-thumb" aria-label="관찰 기록 전체 화면으로 보기"></button>`);
+  thumb.style.padding="0";
+  thumb.style.border="0";
+  thumb.style.textAlign="left";
   if(record.media_type==="video"){
-    const video=el(`<video controls playsinline preload="metadata" aria-label="관찰 기록 영상"></video>`);
-    video.src=record.photo_url||""; card.appendChild(video);
+    const video=el(`<video muted playsinline preload="metadata" aria-label="관찰 기록 영상 미리보기"></video>`);
+    video.src=record.photo_url||"";
+    video.addEventListener("loadedmetadata",()=>{ try{ video.currentTime=Math.min(.1,video.duration||0); }catch(e){} },{once:true});
+    thumb.appendChild(video);
+    thumb.appendChild(el(`<span class="observation-video-mark">▶ 영상</span>`));
   }else{
-    const img=el(`<img loading="lazy" alt="관찰 기록 사진"/>`); img.src=record.photo_url||""; card.appendChild(img);
+    const img=el(`<img loading="lazy" alt="관찰 기록 사진 미리보기"/>`); img.src=record.photo_url||""; thumb.appendChild(img);
   }
-  const body=el(`<div class="observation-card-body"></div>`);
-  if(withTaxon){
-    const tax=S.taxa[record.taxon_id];
-    const taxBtn=el(`<button type="button" class="btn btn-line" style="min-height:28px;padding:.2rem .45rem;font-size:.72rem;text-align:left">${esc(tax?displaySciName(tax):"종 문서")}</button>`);
-    taxBtn.onclick=()=>{ if(tax){S.segment="taxonomy";S.view={kind:"taxon",id:tax.id};render();} };
-    body.appendChild(taxBtn);
+  const caption=el(`<span class="observation-caption"></span>`);
+  caption.appendChild(el(`<strong>${esc(record.title||"제목 없음")}</strong>`));
+  caption.appendChild(el(`<small>${esc(record.author_name||"사용자")} · ${esc(observationDate(record.created_at))}</small>`));
+  thumb.appendChild(caption);
+  thumb.addEventListener("click",()=>openObservationFullscreen(record,withTaxon));
+  card.appendChild(thumb);
+  return card;
+}
+
+function openObservationFullscreen(record, withTaxon=false){
+  const old=document.querySelector(".observation-fullscreen");
+  if(old) old.remove();
+  const overlay=el(`<div class="observation-fullscreen" role="dialog" aria-modal="true" aria-label="관찰 기록 상세"></div>`);
+  const close=el(`<button type="button" class="observation-fullscreen-close" aria-label="닫기">×</button>`);
+  const stage=el(`<div class="observation-fullscreen-stage"></div>`);
+  const info=el(`<div class="observation-fullscreen-info"></div>`);
+  if(record.media_type==="video"){
+    const video=el(`<video class="observation-fullscreen-media" controls playsinline autoplay preload="metadata" aria-label="관찰 기록 영상"></video>`);
+    video.src=record.photo_url||""; stage.appendChild(video);
+  }else{
+    const img=el(`<img class="observation-fullscreen-media" alt="관찰 기록 사진"/>`);
+    img.src=record.photo_url||""; stage.appendChild(img);
   }
-  body.appendChild(el(`<strong class="observation-card-title">${esc(record.title||"제목 없음")}</strong>`));
-  body.appendChild(el(`<span class="observation-code">${esc(record.observation_code||"")}</span>`));
-  const detail=el(`<details class="observation-details"><summary>작성 계정 및 상세 정보</summary></details>`);
-  detail.appendChild(el(`<div style="padding:.45rem 0 .1rem;line-height:1.6">계정 · ${esc(record.author_name||"사용자")}<br>등록일 · ${esc(observationDate(record.created_at))}<br>관찰일 · ${esc(observationDate(record.observed_at))}<br>기록 코드 · ${esc(record.observation_code||"")}</div>`));
-  if(record.content) detail.appendChild(el(`<p style="white-space:pre-wrap;margin:.35rem 0 0;color:var(--ivory)">${esc(record.content)}</p>`));
-  body.appendChild(detail); card.appendChild(body); return card;
+  const title=el(`<strong class="observation-fullscreen-title"></strong>`);
+  const facts=el(`<dl class="observation-facts"></dl>`);
+  const body=el(`<p class="observation-expanded-content"></p>`);
+  const actions=el(`<div class="observation-actions"></div>`);
+  const fill=()=>{ title.textContent=record.title||"제목 없음"; body.textContent=record.content||"설명 없음"; };
+  fill();
+  const addFact=(label,value)=>{
+    if(!value) return null;
+    const dd=el(`<dd></dd>`); dd.textContent=value;
+    facts.append(el(`<dt>${esc(label)}</dt>`),dd); return dd;
+  };
+  const tax=S.taxa[record.taxon_id];
+  if(tax){ addFact("국명",tax.koreanName); addFact("학명",displaySciName(tax)); }
+  addFact("작성자",record.author_name||"사용자");
+  if(record.observed_at) addFact("관찰일",observationDate(record.observed_at));
+  addFact("등록일",observationDate(record.created_at));
+  addFact("기록 번호",record.observation_code);
+  const media=stage.firstElementChild;
+  if(record.media_type==="video"){
+    const len=addFact("영상 길이","확인 중"), size=addFact("해상도","확인 중");
+    media.addEventListener("loadedmetadata",()=>{
+      const sec=Math.round(media.duration);
+      len.textContent=Number.isFinite(sec)?Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"):"알 수 없음";
+      size.textContent=media.videoWidth+" × "+media.videoHeight;
+    });
+    const full=el(`<button type="button" class="btn btn-line">영상 전체화면</button>`);
+    full.addEventListener("click",()=>{
+      if(media.requestFullscreen) media.requestFullscreen().catch(()=>toast("전체화면을 열지 못했다."));
+      else if(media.webkitEnterFullscreen) media.webkitEnterFullscreen();
+      else toast("이 브라우저는 전체화면을 지원하지 않는다.");
+    });
+    actions.appendChild(full);
+  }else{
+    const size=addFact("해상도","확인 중");
+    media.addEventListener("load",()=>{ size.textContent=media.naturalWidth+" × "+media.naturalHeight; });
+  }
+  let editor=null;
+  const closeEditor=()=>{ if(editor){ editor.remove(); editor=null; } body.hidden=false; title.hidden=false; actions.hidden=false; };
+  const uid=S.session?.user?.id;
+  if(uid && record.user_id===uid){
+    const edit=el(`<button type="button" class="btn btn-line">제목·설명 수정</button>`);
+    edit.addEventListener("click",()=>{
+      editor=el(`<form class="observation-edit"><input type="text" maxlength="120" aria-label="제목" required/><textarea maxlength="10000" rows="5" aria-label="설명" required></textarea><div class="observation-actions"><button type="submit" class="btn btn-gold">저장</button><button type="button" class="btn btn-line">취소</button></div></form>`);
+      const ti=editor.querySelector("input"), ta=editor.querySelector("textarea");
+      ti.value=record.title||""; ta.value=record.content||"";
+      editor.querySelector('button[type="button"]').addEventListener("click",closeEditor);
+      editor.addEventListener("submit",async ev=>{
+        ev.preventDefault();
+        const next={title:ti.value.trim(),content:ta.value.trim()};
+        if(!next.title||!next.content){ alert("제목과 설명을 모두 입력해 주세요."); return; }
+        const save=editor.querySelector('button[type="submit"]'); save.disabled=true;
+        try{
+          const {data,error}=await sb.from("taxon_observations").update(next).eq("id",record.id).eq("user_id",uid).select("id");
+          if(error) throw error;
+          if(!data?.length) throw new Error("수정 권한이 없다. 데이터베이스의 update 정책을 확인해 주세요.");
+          Object.assign(record,next); fill(); closeEditor(); render(); toast("관찰 기록을 수정했다.");
+        }catch(e){ alert("수정하지 못했다.\n"+(e?.message||e)); save.disabled=false; }
+      });
+      body.hidden=title.hidden=actions.hidden=true;
+      info.appendChild(editor); ti.focus();
+    });
+    actions.appendChild(edit);
+  }
+  info.append(title,facts,body,actions);
+  if(withTaxon && tax){
+    const taxBtn=el(`<button type="button" class="btn btn-line observation-fullscreen-taxon">종 문서 보기</button>`);
+    taxBtn.style.color="#fff";
+    taxBtn.addEventListener("click",()=>{ closeOverlay(); S.segment="taxonomy"; S.view={kind:"taxon",id:tax.id}; render(); });
+    actions.appendChild(taxBtn);
+  }
+  function closeOverlay(){
+    const video=overlay.querySelector("video");
+    if(video){ try{ video.pause(); }catch(e){} }
+    document.removeEventListener("keydown",onKey);
+    overlay.remove();
+    document.body.classList.remove("observation-view-open");
+  }
+  function onKey(e){ if(e.key==="Escape" && !document.fullscreenElement){ if(editor) closeEditor(); else closeOverlay(); } }
+  close.addEventListener("click",closeOverlay);
+  overlay.addEventListener("click",e=>{ if(e.target===overlay) closeOverlay(); });
+  overlay.append(close,stage,info);
+  document.body.appendChild(overlay);
+  document.body.classList.add("observation-view-open");
+  document.addEventListener("keydown",onKey);
+  close.focus();
 }
 
 // 관찰 영상 자동 변환: 최대 1280px, 24fps, 최대 60초.
@@ -5674,7 +5828,6 @@ function observationForm(taxon, onDone){
   const preview=el(`<div class="muted" style="font-size:.78rem">사진 또는 영상을 선택하면 미리보기가 표시된다.</div>`);
   const help=el(`<div class="observation-file-help">사진: 긴 변 최대 1,000px, JPEG 품질 84%로 자동 압축 (필요하면 850px·72%). 영상: 최대 1,280px·24fps·60초로 자동 변환, 원본 파일은 최대 100MB. 변환 결과는 WebM 형식일 수 있다.</div>`);
   const content=el(`<label class="field"><span>내용</span><textarea maxlength="10000" placeholder="관찰하거나 사육 중인 개체에 관한 내용을 기록해 주세요." required></textarea></label>`);
-  const observed=el(`<label class="field"><span>관찰 날짜 (선택)</span><input type="date"/></label>`);
   const submit=el(`<button type="submit" class="btn btn-gold">관찰 기록 등록</button>`);
   let selectedFile=null, previewUrl="";
   media.querySelector("input").addEventListener("change",()=>{
@@ -5714,7 +5867,7 @@ function observationForm(taxon, onDone){
         if(data.length>1100000) data=await compressImageFile(selectedFile,850,.72);
         mediaUrl=await uploadDataUrlToStorage(data,"observations");
       }
-      const payload={taxon_id:taxon.id,user_id:S.session.user.id,author_name:String(displayName()).slice(0,80),title:heading,photo_url:mediaUrl,media_type:isVideo?"video":"image",content:body,observed_at:observed.querySelector("input").value||null};
+      const payload={taxon_id:taxon.id,user_id:S.session.user.id,author_name:String(displayName()).slice(0,80),title:heading,photo_url:mediaUrl,media_type:isVideo?"video":"image",content:body};
       const {error}=await sb.from("taxon_observations").insert(payload);
       if(error) throw error;
       await loadAllObservations(true);
@@ -5724,7 +5877,7 @@ function observationForm(taxon, onDone){
     }catch(e){ console.error("observation submit",e); alert("관찰 기록을 등록하지 못했다. 영상은 60초 이하이며 자동 변환을 지원하는 브라우저가 필요하다.\\n"+(e?.message||e)); }
     finally{ submit.disabled=false; submit.textContent="관찰 기록 등록"; }
   });
-  form.append(title,media,preview,help,content,observed,submit);
+  form.append(title,media,preview,help,content,submit);
   return form;
 }
 
